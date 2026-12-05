@@ -18,15 +18,15 @@ Requiere Node.js 20 o más reciente.
 ```
 src/
 ├── main.jsx                 punto de entrada (carga Bootstrap, íconos y CSS global)
-├── App.jsx                  rutas: / (menú), /nosotros, /contacto
+├── App.jsx                  rutas: / (menú), /:categoria/:platillo, /nosotros, /contacto
 ├── components/              piezas reutilizables, cada una con su CSS
 │   ├── layout/              Layout, Navbar, Footer (aparecen en todas las páginas)
 │   ├── menu/                StoreHeader, SearchBar, CategoryTabs, MenuSection,
-│   │                        ProductCard, ProductModal
+│   │                        ProductCard, ProductDetail
 │   ├── contact/             ContactForm
 │   └── info/                OpenStatus (abierto/cerrado), HoursTable (horario)
 ├── pages/                   una carpeta por página, con su JSX y su CSS
-│   ├── Menu/  About/  Contact/  NotFound/
+│   ├── Menu/  Product/  About/  Contact/  NotFound/
 ├── assets/images/           logo y foto de portada
 ├── data/
 │   ├── menuData.js          platillos, precios e imágenes del menú
@@ -34,11 +34,12 @@ src/
 ├── styles/global.css        reset, tipografía y espacio común de las páginas
 └── utils/
     ├── text.js              normalize y slugify (quitar acentos, crear ids)
-    ├── menu.js              precios ("Desde $85"), búsqueda y armado de secciones
+    ├── menu.js              precios, búsqueda, secciones y direcciones de platillos
     └── hours.js             calcula si está abierto según el horario y la zona horaria
 ```
 
 - Para cambiar platillos o precios: `src/data/menuData.js`.
+  Cada platillo tiene su página, ej. `/entradas/queso-fundido` (sale del nombre de la categoría y del platillo).
 - Para cambiar teléfono, correo, dirección, redes sociales u horario: `src/data/siteInfo.js`.
 - Para cambiar el logo o la portada: reemplaza los archivos en `src/assets/images/` con el mismo nombre.
 

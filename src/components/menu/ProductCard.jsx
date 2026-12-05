@@ -1,15 +1,16 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
-import { getPriceLabel, hasChoices } from "../../utils/menu.js";
+import { getPriceLabel, hasChoices, productPath } from "../../utils/menu.js";
 import "./ProductCard.css";
 
-// Tarjeta de un platillo. Al tocarla se abre el detalle.
-export default function ProductCard({ item, onSelect }) {
+// Tarjeta de un platillo. Al tocarla se abre su página.
+export default function ProductCard({ item, categoryId }) {
   const [showImage, setShowImage] = useState(Boolean(item.image));
   const price = getPriceLabel(item);
 
   return (
-    <button type="button" className="product-card" onClick={() => onSelect(item)}>
+    <Link to={productPath(categoryId, item)} className="product-card">
       <span className="product-card-info">
         <span className="product-card-name">{item.name}</span>
         {item.description && <span className="product-card-desc">{item.description}</span>}
@@ -29,6 +30,6 @@ export default function ProductCard({ item, onSelect }) {
           onError={() => setShowImage(false)}
         />
       )}
-    </button>
+    </Link>
   );
 }

@@ -40,3 +40,27 @@ export function buildSections(menuData, query = "") {
     })
     .filter((section) => section.groups.length > 0);
 }
+
+// Parte de la dirección de un platillo: "Queso fundido" -> "queso-fundido"
+export const itemSlug = (item) => slugify(item.name);
+
+// Dirección de la página de un platillo, ej. "/entradas/queso-fundido"
+export const productPath = (categoryId, item) => `/${categoryId}/${itemSlug(item)}`;
+
+// Busca un platillo por su dirección.
+// Devuelve { item, category: { id, title }, related } o null si no existe.
+// related = otros platillos de la misma categoría (máximo `relatedLimit`).
+export function findProduct(menuData, categoryId, productId, relatedLimit = 6) {
+  const category = menuData.find((c) => slugify(c.category) === categoryId);
+  if (!category) return null;
+
+  const items = (category.subcategories ?? [{ items: category.items }]).flatMap((g) => g.items);
+  const item = items.find((i) => itemSlug(i) === productId);
+  if (!item) return null;
+
+  return {
+    item,
+    category: { id: categoryId, title: category.category },
+    related: items.filter((i) => i !== item).slice(0, relatedLimit),
+  };
+}
