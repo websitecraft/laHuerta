@@ -6,7 +6,7 @@ Sitio web del restaurante La Huerta, hecho con React y Vite.
 
 ```bash
 npm install      # instalar dependencias (solo la primera vez)
-npm run dev      # servidor de desarrollo en http://localhost:5173
+npm run dev      # servidor de desarrollo en http://localhost:5173/laHuerta/
 npm run build    # generar la versión para publicar en dist/
 npm run preview  # ver la versión de dist/ antes de publicarla
 ```
@@ -44,6 +44,16 @@ src/
 
 ## Publicar
 
-El sitio usa rutas como `/nosotros` y `/contacto`. El hosting debe responder con
-`index.html` en cualquier ruta (en Netlify y Vercel se configura con una regla
-de "rewrite"); si no, al recargar `/contacto` aparecerá un error 404.
+El sitio se publica solo en https://websitecraft.github.io/laHuerta/ cada vez que
+se sube algo a la rama `main` (ver `.github/workflows/deploy.yml`). El avance se
+ve en la pestaña **Actions** del repositorio; tarda uno o dos minutos.
+
+Configuración necesaria (una sola vez): en GitHub, **Settings → Pages → Source:
+GitHub Actions**.
+
+Detalles:
+
+- El sitio vive en `/laHuerta/`, por eso `vite.config.js` tiene `base: "/laHuerta/"`.
+  Si algún día usas un dominio propio, cámbialo a `"/"`.
+- GitHub Pages no conoce las rutas de React. Para que recargar `/laHuerta/contacto`
+  funcione, `npm run build` copia `index.html` como `404.html`.
