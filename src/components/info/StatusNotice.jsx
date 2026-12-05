@@ -1,32 +1,17 @@
 import { formatMinutesLeft, useOpenStatus } from "../../hooks/useOpenStatus.js";
 import "./StatusNotice.css";
 
-// Mensaje dentro del menú cuando todavía no abre, cuando abre en menos de 1 hora
-// o cuando cierra en menos de 1 hora. Mientras está abierto (con tiempo) no muestra nada.
-export default function StatusNotice({ hours, menuTitle }) {
+// Mensaje dentro del menú según el horario del local:
+//   - cerrado: cuándo abre (en positivo, invitando a ver el menú)
+//   - abre en menos de 1 hora / cierra en menos de 1 hora
+// Mientras está abierto (con tiempo) no muestra nada.
+// El menú siempre se puede consultar; lo que abre y cierra es el local.
+export default function StatusNotice({ hours }) {
   const status = useOpenStatus(hours);
   if (status.state === "open") return null;
 
-  const menu = menuTitle.toLowerCase();
-  const left = status.minutesLeft != null ? ` (en ${formatMinutesLeft(status.minutesLeft)})` : "";
-
-  const messages = {
-    opening: {
-      title: "¡Abrimos pronto!",
-      text: `El ${menu} abre hoy ${status.at}${left}.`,
-    },
-    closing: {
-      title: "¡Cerramos pronto!",
-      text: `El ${menu} cierra ${status.at}${left}. Aún estás a tiempo de pedir.`,
-    },
-    closed: {
-      title: "Por ahora estamos cerrados",
-      text: status.detail
-        ? `El ${menu} ${status.detail.charAt(0).toLowerCase()}${status.detail.slice(1)}${status.detail.endsWith(".") ? "" : "."} Puedes ver el menú mientras tanto.`
-        : `Puedes ver el ${menu} mientras tanto.`,
-    },
-  };
-  const message = messages[status.state];
+  const message = getMessage(status);
+  if (!message) return null;
 
   return (
     <div className={`status-notice status-notice-${status.state}`} role="status">
@@ -35,4 +20,37 @@ export default function StatusNotice({ hours, menuTitle }) {
       <p>{message.text}</p>
     </div>
   );
+}
+
+function getMessage(status) {
+  const left = status.minutesLeft != null ? ` (en ${formatMinutesLeft(status.minutesLeft)})` : "";
+
+  if (status.state === "opening") {
+    return {
+      title: "¡Abrimos pronto!",
+      text: `El local abre hoy ${status.at}${left}. Ve eligiendo tu antojo.`,
+    };
+  }
+
+  if (status.state === "closing") {
+    return {
+      title: "¡Cerramos pronto!",
+      text: `El local cierra ${status.at}${left}. Aún estás a tiempo de pedir.`,
+    };
+  }
+
+  // Cerrado: decir cuándo lo esperamos ("a. m." / "p. m." ya terminan en punto)
+  if (!status.when) return null;
+
+  if (status.when === "hoy") {
+    return {
+      title: `Hoy abrimos ${status.at}`,
+      text: "Mientras tanto, échale un ojo al menú y elige tu antojo.",
+    };
+  }
+
+  return {
+    title: `¡Te esperamos ${status.when}!`,
+    text: `El local abre ${status.when} ${status.at} Mientras tanto, échale un ojo al menú.`,
+  };
 }

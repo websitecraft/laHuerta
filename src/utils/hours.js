@@ -41,10 +41,11 @@ export function nowInRestaurant(date = new Date()) {
 }
 
 // Estado actual según un horario (lista de lunes a domingo):
-// { isOpen, soon, label, detail, at, minutesLeft }
+// { isOpen, soon, label, detail, at, when, minutesLeft }
 //   label:  "Abierto" | "Cerrado"
 //   detail: "Cierra a las 4:00 p. m." | "Abre mañana a las 7:00 a. m." ...
 //   at:     hora del siguiente cambio ("a las 4:00 p. m.")
+//   when:   día del siguiente cambio ("hoy" | "mañana" | "el miércoles")
 //   minutesLeft: minutos para abrir o cerrar (solo hoy; null si es otro día)
 export function getOpenStatus(hours, date = new Date()) {
   const { dayIndex, minutes } = nowInRestaurant(date);
@@ -61,6 +62,7 @@ export function getOpenStatus(hours, date = new Date()) {
         label: "Abierto",
         detail: `Cierra ${atTime(today.close)}`,
         at: atTime(today.close),
+        when: "hoy",
         minutesLeft: close - minutes,
       };
     }
@@ -72,6 +74,7 @@ export function getOpenStatus(hours, date = new Date()) {
         label: "Cerrado",
         detail: `Abre hoy ${atTime(today.open)}`,
         at: atTime(today.open),
+        when: "hoy",
         minutesLeft: open - minutes,
       };
     }
@@ -88,9 +91,10 @@ export function getOpenStatus(hours, date = new Date()) {
       label: "Cerrado",
       detail: `Abre ${when} ${atTime(next.open)}`,
       at: atTime(next.open),
+      when,
       minutesLeft: null,
     };
   }
 
-  return { isOpen: false, soon: false, label: "Cerrado", detail: "", at: null, minutesLeft: null };
+  return { isOpen: false, soon: false, label: "Cerrado", detail: "", at: null, when: null, minutesLeft: null };
 }

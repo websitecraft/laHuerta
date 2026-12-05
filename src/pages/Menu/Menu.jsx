@@ -82,7 +82,7 @@ function Menu({ menu }) {
 
       <div className="container menu-switch-bar">
         <MenuSwitch />
-        <StatusNotice hours={menu.hours} menuTitle={menu.title} />
+        <StatusNotice hours={menu.hours} />
       </div>
 
       {/* Barra fija con buscador y categorías (no aplica si el menú aún no tiene platillos) */}
