@@ -19,3 +19,10 @@
 .status-notice p {
   margin: 0;
 }
+
+/* Cerrado (todavía falta más de 1 hora para abrir) */
+.status-notice-closed {
+  border-color: #f3c7c3;
+  background: #fdecea;
+  color: #8c1d18;
+}
