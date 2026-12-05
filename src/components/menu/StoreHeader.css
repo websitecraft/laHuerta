@@ -1,0 +1,134 @@
+.store-header {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+/* ===== PORTADA ===== */
+.store-cover {
+  height: 260px;
+  background-color: #2b2b2b;
+  background-position: center 60%; /* la imagen se asigna en StoreHeader.jsx */
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ===== DATOS ===== */
+.store-info {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding-bottom: 20px;
+}
+
+.store-logo {
+  position: relative;
+  z-index: 1; /* encima de la portada */
+  width: 120px;
+  height: 120px;
+  margin-top: -60px; /* se monta sobre la portada */
+  border-radius: 50%;
+  border: 4px solid #fff;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+.store-text {
+  flex: 1;
+  min-width: 220px;
+}
+
+.store-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.store-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+.store-tagline {
+  color: #8d6e63;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.store-address {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.store-address i {
+  color: #8d6e63;
+  margin-right: 4px;
+}
+
+/* ===== BOTONES ===== */
+.store-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.store-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  color: #333;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.store-pill:hover {
+  background: #463129;
+  border-color: #463129;
+  color: #fff;
+}
+
+.store-pill-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .store-cover {
+    height: 180px;
+  }
+
+  /* logo, datos y botones uno debajo del otro */
+  .store-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .store-text {
+    min-width: 0;
+  }
+
+  .store-logo {
+    width: 96px;
+    height: 96px;
+    margin-top: -48px;
+  }
+
+  .store-name {
+    font-size: 1.6rem;
+  }
+}
