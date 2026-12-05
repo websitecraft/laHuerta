@@ -1,0 +1,32 @@
+.hours-table {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.hours-table caption {
+  caption-side: top;
+  padding: 0 0 6px;
+  color: #222;
+  font-weight: 700;
+}
+
+.hours-table th,
+.hours-table td {
+  padding: 4px 0;
+  color: #555;
+}
+
+.hours-table th {
+  font-weight: 400;
+}
+
+.hours-table td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hours-table tr.today th,
+.hours-table tr.today td {
+  color: #463129;
+  font-weight: 700;
+}

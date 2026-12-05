@@ -1,0 +1,31 @@
+.category-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none; /* oculta la barra de scroll (Firefox) */
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none; /* oculta la barra de scroll (Chrome, Safari) */
+}
+
+.category-tab {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border-bottom: 3px solid transparent;
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.category-tab:hover {
+  color: #463129;
+}
+
+.category-tab.active {
+  color: #463129;
+  border-bottom-color: #463129;
+}

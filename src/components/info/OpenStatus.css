@@ -1,0 +1,75 @@
+.open-status-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.open-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.open-status i {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.open-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.open-status-detail {
+  font-weight: 400;
+}
+
+/* Abierto */
+.open-status-open {
+  background: #e6f4ea;
+  color: #1e7a3c;
+}
+
+.open-status-open .open-status-dot {
+  animation: open-pulse 2s infinite;
+}
+
+/* Cierra en menos de 30 minutos */
+.open-status-closing {
+  background: #fff4e0;
+  color: #a35c00;
+}
+
+/* Cerrado */
+.open-status-closed {
+  background: #fdecea;
+  color: #b3261e;
+}
+
+@keyframes open-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(30, 122, 60, 0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(30, 122, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(30, 122, 60, 0); }
+}
+
+/* Horario desplegable */
+.open-status-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: 280px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}

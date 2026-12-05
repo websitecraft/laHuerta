@@ -1,0 +1,51 @@
+/* Footer minimalista en blanco y negro */
+.footer {
+  padding: 40px 20px;
+  font-size: 14px;
+  color: #222;
+  background-color: #fff;
+  border-top: 1px solid #ccc;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer a {
+  color: #222;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: #000;
+}
+
+/* Enlaces a las páginas */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.footer-links a.active {
+  font-weight: 700;
+}
+
+.footer-copy {
+  margin-top: 14px;
+  color: #777;
+}
+
+/* Iconos de redes */
+.footer .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.footer .social-icons a {
+  font-size: 18px;
+}
