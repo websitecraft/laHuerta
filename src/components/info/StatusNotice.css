@@ -1,28 +1,25 @@
+/* Mismo estilo que el bloque "Muy pronto": cubiertos y mensaje centrado */
 .status-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 12px 16px;
-  border: 1px solid #f5d9a8;
-  border-radius: 12px;
-  background: #fff4e0;
-  color: #8a4d00;
-  font-size: 0.92rem;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 28px 0 8px;
+  text-align: center;
+  color: #666;
 }
 
-.status-notice i {
-  margin-top: 3px;
-  font-size: 1.05rem;
+.status-notice > i {
+  margin-bottom: 12px;
+  font-size: 2.5rem;
+  color: #cfc6b8;
+}
+
+.status-notice h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #222;
 }
 
 .status-notice p {
-  margin: 0;
-}
-
-/* Cerrado (todavía falta más de 1 hora para abrir) */
-.status-notice-closed {
-  border-color: #f3c7c3;
-  background: #fdecea;
-  color: #8c1d18;
+  margin: 8px 0 0;
 }

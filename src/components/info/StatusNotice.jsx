@@ -12,18 +12,15 @@ export default function StatusNotice({ hours, menuTitle }) {
 
   const messages = {
     opening: {
-      icon: "fa-clock",
       title: "¡Abrimos pronto!",
       text: `El ${menu} abre hoy ${status.at}${left}.`,
     },
     closing: {
-      icon: "fa-hourglass-half",
       title: "¡Cerramos pronto!",
       text: `El ${menu} cierra ${status.at}${left}. Aún estás a tiempo de pedir.`,
     },
     closed: {
-      icon: "fa-moon",
-      title: "Por ahora estamos cerrados.",
+      title: "Por ahora estamos cerrados",
       text: status.detail
         ? `El ${menu} ${status.detail.charAt(0).toLowerCase()}${status.detail.slice(1)}${status.detail.endsWith(".") ? "" : "."} Puedes ver el menú mientras tanto.`
         : `Puedes ver el ${menu} mientras tanto.`,
@@ -33,10 +30,9 @@ export default function StatusNotice({ hours, menuTitle }) {
 
   return (
     <div className={`status-notice status-notice-${status.state}`} role="status">
-      <i className={`fas ${message.icon}`} aria-hidden="true"></i>
-      <p>
-        <strong>{message.title}</strong> {message.text}
-      </p>
+      <i className="fas fa-utensils" aria-hidden="true"></i>
+      <h2>{message.title}</h2>
+      <p>{message.text}</p>
     </div>
   );
 }
