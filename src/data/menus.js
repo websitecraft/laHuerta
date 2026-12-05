@@ -39,8 +39,8 @@ export const menus = [
       { day: "Miércoles", open: "17:00", close: "23:00" },
       { day: "Jueves", open: "17:00", close: "23:00" },
       { day: "Viernes", open: "17:00", close: "23:00" },
-      { day: "Sábado", closed: true },
-      { day: "Domingo", closed: true },
+      { day: "Sábado", open: "17:00", close: "23:00" },
+      { day: "Domingo", open: "17:00", close: "23:00" },
     ],
   },
 ];
