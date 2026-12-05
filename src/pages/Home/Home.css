@@ -1,0 +1,25 @@
+.home-menus {
+  padding-top: 36px;
+  padding-bottom: 80px;
+}
+
+.home-title {
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+
+/* 1 columna en celular, 2 en tablet y escritorio */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .home-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

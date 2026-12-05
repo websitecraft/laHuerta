@@ -2,7 +2,7 @@ import ProductCard from "./ProductCard.jsx";
 import "./MenuSection.css";
 
 // Una categoría del menú con sus platillos (y subcategorías, si tiene).
-export default function MenuSection({ section }) {
+export default function MenuSection({ section, menuId }) {
   return (
     <section className="menu-section" id={section.id}>
       <h2 className="menu-section-title">{section.title}</h2>
@@ -13,7 +13,7 @@ export default function MenuSection({ section }) {
           {group.name && <h3 className="menu-group-title">{group.name}</h3>}
           <div className="menu-grid">
             {group.items.map((item) => (
-              <ProductCard key={item.name} item={item} categoryId={section.id} />
+              <ProductCard key={item.name} item={item} menuId={menuId} categoryId={section.id} />
             ))}
           </div>
         </div>

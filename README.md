@@ -18,19 +18,23 @@ Requiere Node.js 20 o más reciente.
 ```
 src/
 ├── main.jsx                 punto de entrada (carga Bootstrap, íconos y CSS global)
-├── App.jsx                  rutas: / (menú), /:categoria/:platillo, /nosotros, /contacto
+├── App.jsx                  rutas: / (elegir menú), /manana, /noche, /:menu/:categoria/:platillo,
+│                            /nosotros, /contacto
 ├── components/              piezas reutilizables, cada una con su CSS
 │   ├── layout/              Layout, Navbar, Footer (aparecen en todas las páginas)
-│   ├── menu/                StoreHeader, SearchBar, CategoryTabs, MenuSection,
-│   │                        ProductCard, ProductDetail
+│   ├── menu/                StoreHeader, MenuOptionCard, MenuSwitch, SearchBar, CategoryTabs,
+│   │                        MenuSection, ProductCard, ProductDetail
 │   ├── contact/             ContactForm
 │   └── info/                OpenStatus (abierto/cerrado), HoursTable (horario)
 ├── pages/                   una carpeta por página, con su JSX y su CSS
-│   ├── Menu/  Product/  About/  Contact/  NotFound/
+│   ├── Home/  Menu/  Product/  About/  Contact/  NotFound/
 ├── assets/images/           logo y foto de portada
 ├── data/
-│   ├── menuData.js          platillos, precios e imágenes del menú
-│   └── siteInfo.js          nombre, dirección, teléfono, correo, mapa, redes y horario
+│   ├── menus.js             los dos menús (mañana y tarde/noche): nombre, foto y horario
+│   ├── menuManana.js        platillos del menú de la mañana
+│   ├── menuNoche.js         platillos del menú de la tarde/noche (vacío = "Muy pronto")
+│   └── siteInfo.js          nombre, dirección, teléfono, correo, mapa y redes
+├── hooks/useOpenStatus.js   abierto/cerrado de un horario, actualizado cada minuto
 ├── styles/global.css        reset, tipografía y espacio común de las páginas
 └── utils/
     ├── text.js              normalize y slugify (quitar acentos, crear ids)
@@ -38,9 +42,10 @@ src/
     └── hours.js             calcula si está abierto según el horario y la zona horaria
 ```
 
-- Para cambiar platillos o precios: `src/data/menuData.js`.
-  Cada platillo tiene su página, ej. `/entradas/queso-fundido` (sale del nombre de la categoría y del platillo).
-- Para cambiar teléfono, correo, dirección, redes sociales u horario: `src/data/siteInfo.js`.
+- Para cambiar platillos o precios: `src/data/menuManana.js` o `src/data/menuNoche.js`.
+  Cada platillo tiene su página, ej. `/manana/entradas/queso-fundido`.
+- Para cambiar el horario de un menú: `src/data/menus.js`.
+- Para cambiar teléfono, correo, dirección o redes sociales: `src/data/siteInfo.js`.
 - Para cambiar el logo o la portada: reemplaza los archivos en `src/assets/images/` con el mismo nombre.
 
 ## Publicar

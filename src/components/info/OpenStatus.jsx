@@ -1,20 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 
-import { getOpenStatus } from "../../utils/hours.js";
+import { useOpenStatus } from "../../hooks/useOpenStatus.js";
 import HoursTable from "./HoursTable.jsx";
 import "./OpenStatus.css";
 
-// Aviso "Abierto / Cerrado" según el horario. Al tocarlo muestra el horario completo.
-export default function OpenStatus() {
-  const [status, setStatus] = useState(() => getOpenStatus());
+// Aviso "Abierto / Cerrado" según un horario. Al tocarlo muestra el horario completo.
+// title: título de la tabla de horario (ej. "Horario · Mañana")
+export default function OpenStatus({ hours, title }) {
+  const status = useOpenStatus(hours);
   const [showHours, setShowHours] = useState(false);
   const wrapperRef = useRef(null);
-
-  // Recalcular cada minuto
-  useEffect(() => {
-    const timer = setInterval(() => setStatus(getOpenStatus()), 60_000);
-    return () => clearInterval(timer);
-  }, []);
 
   // Cerrar el horario al tocar fuera o con Esc
   useEffect(() => {
@@ -33,27 +28,43 @@ export default function OpenStatus() {
     };
   }, [showHours]);
 
-  const state = status.isOpen ? (status.soon ? "closing" : "open") : "closed";
-
   return (
     <div className="open-status-wrapper" ref={wrapperRef}>
       <button
         type="button"
-        className={`open-status open-status-${state}`}
+        className={`open-status open-status-${status.state}`}
         aria-expanded={showHours}
         onClick={() => setShowHours(!showHours)}
       >
-        <span className="open-status-dot" aria-hidden="true"></span>
-        <strong>{status.isOpen && status.soon ? "Cierra pronto" : status.label}</strong>
-        {status.detail && <span className="open-status-detail">· {status.detail}</span>}
+        <StatusText status={status} />
         <i className={`fas fa-chevron-${showHours ? "up" : "down"}`} aria-hidden="true"></i>
       </button>
 
       {showHours && (
         <div className="open-status-popover">
-          <HoursTable />
+          <HoursTable hours={hours} title={title} />
         </div>
       )}
     </div>
+  );
+}
+
+// Versión sin botón (para usarla dentro de un enlace, como en las tarjetas de menú)
+export function OpenStatusBadge({ hours }) {
+  const status = useOpenStatus(hours);
+  return (
+    <span className={`open-status open-status-${status.state}`}>
+      <StatusText status={status} />
+    </span>
+  );
+}
+
+function StatusText({ status }) {
+  return (
+    <>
+      <span className="open-status-dot" aria-hidden="true"></span>
+      <strong>{status.label}</strong>
+      {status.detail && <span className="open-status-detail">· {status.detail}</span>}
+    </>
   );
 }

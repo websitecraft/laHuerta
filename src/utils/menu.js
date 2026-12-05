@@ -17,7 +17,7 @@ export function getPriceLabel(item) {
 
 export const hasChoices = (item) => Boolean(item.options?.length || item.extras);
 
-// Convierte menuData en secciones listas para mostrar y aplica la búsqueda.
+// Convierte las categorías de un menú en secciones listas para mostrar y aplica la búsqueda.
 // Cada sección: { id, title, description, groups: [{ name, items }] }
 // Las secciones y grupos sin resultados se omiten.
 export function buildSections(menuData, query = "") {
@@ -44,8 +44,8 @@ export function buildSections(menuData, query = "") {
 // Parte de la dirección de un platillo: "Queso fundido" -> "queso-fundido"
 export const itemSlug = (item) => slugify(item.name);
 
-// Dirección de la página de un platillo, ej. "/entradas/queso-fundido"
-export const productPath = (categoryId, item) => `/${categoryId}/${itemSlug(item)}`;
+// Dirección de la página de un platillo, ej. "/manana/entradas/queso-fundido"
+export const productPath = (menuId, categoryId, item) => `/${menuId}/${categoryId}/${itemSlug(item)}`;
 
 // Busca un platillo por su dirección.
 // Devuelve { item, category: { id, title }, related } o null si no existe.

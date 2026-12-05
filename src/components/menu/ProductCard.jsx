@@ -5,12 +5,12 @@ import { getPriceLabel, hasChoices, productPath } from "../../utils/menu.js";
 import "./ProductCard.css";
 
 // Tarjeta de un platillo. Al tocarla se abre su página.
-export default function ProductCard({ item, categoryId }) {
+export default function ProductCard({ item, menuId, categoryId }) {
   const [showImage, setShowImage] = useState(Boolean(item.image));
   const price = getPriceLabel(item);
 
   return (
-    <Link to={productPath(categoryId, item)} className="product-card">
+    <Link to={productPath(menuId, categoryId, item)} className="product-card">
       <span className="product-card-info">
         <span className="product-card-name">{item.name}</span>
         {item.description && <span className="product-card-desc">{item.description}</span>}

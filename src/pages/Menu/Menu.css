@@ -4,6 +4,18 @@ body.menu-page {
   color: #2b2b2b;
 }
 
+/* ===== SELECTOR MAÑANA / TARDE-NOCHE ===== */
+.menu-switch-bar {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  .menu-switch-bar .menu-switch {
+    max-width: 420px;
+  }
+}
+
 /* ===== BARRA FIJA: buscador + categorías ===== */
 .menu-toolbar {
   position: sticky;
@@ -11,6 +23,7 @@ body.menu-page {
   z-index: 10;
   padding-top: 12px;
   background: #fff;
+  border-top: 1px solid #eee;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
@@ -38,4 +51,39 @@ body.menu-page {
 
 .menu-empty p {
   margin-bottom: 16px;
+}
+
+/* ===== MENÚ "MUY PRONTO" ===== */
+.menu-soon {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 56px 0 24px;
+  text-align: center;
+  color: #666;
+}
+
+.menu-soon > i {
+  margin-bottom: 12px;
+  font-size: 2.5rem;
+  color: #cfc6b8;
+}
+
+.menu-soon h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.menu-soon p {
+  margin-top: 8px;
+}
+
+.menu-soon-hours {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid #ece8e1;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
 }

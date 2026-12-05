@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
-import { menuData } from "../../data/menuData.js";
+import { findMenu } from "../../data/menus.js";
 import { siteInfo } from "../../data/siteInfo.js";
 import { findProduct } from "../../utils/menu.js";
 import ProductDetail from "../../components/menu/ProductDetail.jsx";
@@ -11,12 +11,13 @@ import logo from "../../assets/images/logo.jpg";
 import "../../components/menu/MenuSection.css"; // estilos de .menu-grid
 import "./Product.css";
 
-// Página de un platillo, ej. /entradas/queso-fundido
+// Página de un platillo, ej. /manana/entradas/queso-fundido
 export default function Product() {
-  const { categoria, platillo } = useParams();
+  const { menu: menuId, categoria, platillo } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const product = findProduct(menuData, categoria, platillo);
+  const menu = findMenu(menuId);
+  const product = menu && findProduct(menu.categories, categoria, platillo);
   const itemName = product?.item.name;
 
   // Título de la pestaña del navegador
@@ -37,11 +38,12 @@ export default function Product() {
   if (!product) return <NotFound />;
 
   const { item, category, related } = product;
+  const menuPath = `/${menu.id}`;
 
   // Si se llegó desde el menú, "atrás" regresa al mismo punto; si se abrió el enlace directo, va al menú.
   const goBack = () => {
     if (location.key !== "default") navigate(-1);
-    else navigate("/", { state: { scrollTo: category.id } });
+    else navigate(menuPath, { state: { scrollTo: category.id } });
   };
 
   return (
@@ -61,9 +63,9 @@ export default function Product() {
 
       <main className="container product-page">
         <nav className="product-breadcrumb" aria-label="Ruta">
-          <Link to="/">Menú</Link>
+          <Link to={menuPath}>{menu.title}</Link>
           <i className="fas fa-chevron-right" aria-hidden="true"></i>
-          <Link to="/" state={{ scrollTo: category.id }}>{category.title}</Link>
+          <Link to={menuPath} state={{ scrollTo: category.id }}>{category.title}</Link>
         </nav>
 
         <ProductDetail item={item} categoryTitle={category.title} />
@@ -73,7 +75,7 @@ export default function Product() {
             <h2>Más de {category.title}</h2>
             <div className="menu-grid">
               {related.map((r) => (
-                <ProductCard key={r.name} item={r} categoryId={category.id} />
+                <ProductCard key={r.name} item={r} menuId={menu.id} categoryId={category.id} />
               ))}
             </div>
           </section>

@@ -27,15 +27,5 @@ export const siteInfo = {
   // "Abierto / Cerrado" sea correcto aunque el visitante esté en otra ciudad.
   timeZone: "America/Mazatlan",
 
-  // Horario en formato de 24 horas. El orden es lunes → domingo.
-  // Para un día de descanso, usa: { day: "Domingo", closed: true }
-  hours: [
-    { day: "Lunes", open: "06:45", close: "16:00" },
-    { day: "Martes", open: "07:00", close: "16:00" },
-    { day: "Miércoles", open: "07:00", close: "16:00" },
-    { day: "Jueves", open: "07:00", close: "16:00" },
-    { day: "Viernes", open: "07:00", close: "16:00" },
-    { day: "Sábado", open: "07:00", close: "13:00" },
-    { day: "Domingo", open: "07:00", close: "13:00" },
-  ],
+  // Los horarios de cada menú (mañana y tarde/noche) están en src/data/menus.js
 };

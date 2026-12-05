@@ -7,7 +7,7 @@
 .store-cover {
   height: 340px;
   background-color: #2b2b2b;
-  background-position: center 75%; /* la imagen se asigna en StoreHeader.jsx */
+  background-position: center 22%; /* la imagen se asigna en StoreHeader.jsx */
   background-size: cover;
   background-repeat: no-repeat;
 }

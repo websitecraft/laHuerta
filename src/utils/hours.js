@@ -34,11 +34,11 @@ export function nowInRestaurant(date = new Date()) {
   };
 }
 
-// Estado actual del restaurante:
+// Estado actual según un horario (lista de lunes a domingo):
 // { isOpen, soon, label, detail }
 //   label:  "Abierto" | "Cerrado"
 //   detail: "Cierra a las 4:00 p. m." | "Abre mañana a las 7:00 a. m." ...
-export function getOpenStatus(date = new Date(), hours = siteInfo.hours) {
+export function getOpenStatus(hours, date = new Date()) {
   const { dayIndex, minutes } = nowInRestaurant(date);
   const today = hours[dayIndex];
 
