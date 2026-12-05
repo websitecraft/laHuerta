@@ -24,8 +24,8 @@
 .store-logo {
   position: relative;
   z-index: 1; /* encima de la portada */
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 130px;
   margin-top: -60px; /* se monta sobre la portada */
   border-radius: 50%;
   border: 4px solid #fff;
@@ -38,6 +38,7 @@
 .store-text {
   flex: 1;
   min-width: 220px;
+  padding-top: 20px; /* separa el nombre de la portada */
 }
 
 .store-title {
@@ -56,6 +57,7 @@
 }
 
 .store-tagline {
+  margin-top: 6px;
   color: #8d6e63;
   font-weight: 700;
   font-size: 0.9rem;
@@ -66,7 +68,7 @@
 .store-address {
   color: #666;
   font-size: 0.9rem;
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .store-address i {
@@ -120,11 +122,12 @@
 
   .store-text {
     min-width: 0;
+    padding-top: 4px;
   }
 
   .store-logo {
-    width: 96px;
-    height: 96px;
+    width: 100px;
+    height: 100px;
     margin-top: -48px;
   }
 
