@@ -1,0 +1,33 @@
+.contact-form {
+  max-width: 500px;
+}
+
+.contact-form .form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 12px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.contact-form .form-control:focus {
+  border-color: #000;
+  box-shadow: none;
+}
+
+.contact-form .btn-dark {
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.contact-form .btn-dark:hover {
+  background-color: #222;
+}
+
+@media (max-width: 768px) {
+  .contact-form {
+    width: 90%;
+  }
+}
