@@ -1,7 +1,7 @@
 import { siteInfo } from "../data/siteInfo.js";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const SOON_MINUTES = 30; // "Cierra pronto" / "Abre pronto"
+const SOON_MINUTES = 60; // "Cierra pronto" / "Abre pronto": 1 hora antes
 
 // "07:00" -> 420 (minutos desde la medianoche)
 const toMinutes = (hhmm) => {
@@ -15,6 +15,12 @@ export function formatTime(hhmm) {
   const suffix = h < 12 ? "a. m." : "p. m.";
   const hour12 = h % 12 === 0 ? 12 : h % 12;
   return `${hour12}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+// "13:00" -> "a la 1:00 p. m.", "17:00" -> "a las 5:00 p. m."
+export function atTime(hhmm) {
+  const time = formatTime(hhmm);
+  return `${time.startsWith("1:") ? "a la" : "a las"} ${time}`;
 }
 
 // Día (0 = lunes … 6 = domingo) y minuto actuales en la zona horaria del restaurante
@@ -35,9 +41,11 @@ export function nowInRestaurant(date = new Date()) {
 }
 
 // Estado actual según un horario (lista de lunes a domingo):
-// { isOpen, soon, label, detail }
+// { isOpen, soon, label, detail, at, minutesLeft }
 //   label:  "Abierto" | "Cerrado"
 //   detail: "Cierra a las 4:00 p. m." | "Abre mañana a las 7:00 a. m." ...
+//   at:     hora del siguiente cambio ("a las 4:00 p. m.")
+//   minutesLeft: minutos para abrir o cerrar (solo hoy; null si es otro día)
 export function getOpenStatus(hours, date = new Date()) {
   const { dayIndex, minutes } = nowInRestaurant(date);
   const today = hours[dayIndex];
@@ -51,7 +59,9 @@ export function getOpenStatus(hours, date = new Date()) {
         isOpen: true,
         soon: close - minutes <= SOON_MINUTES,
         label: "Abierto",
-        detail: `Cierra a las ${formatTime(today.close)}`,
+        detail: `Cierra ${atTime(today.close)}`,
+        at: atTime(today.close),
+        minutesLeft: close - minutes,
       };
     }
 
@@ -60,7 +70,9 @@ export function getOpenStatus(hours, date = new Date()) {
         isOpen: false,
         soon: open - minutes <= SOON_MINUTES,
         label: "Cerrado",
-        detail: `Abre hoy a las ${formatTime(today.open)}`,
+        detail: `Abre hoy ${atTime(today.open)}`,
+        at: atTime(today.open),
+        minutesLeft: open - minutes,
       };
     }
   }
@@ -74,9 +86,11 @@ export function getOpenStatus(hours, date = new Date()) {
       isOpen: false,
       soon: false,
       label: "Cerrado",
-      detail: `Abre ${when} a las ${formatTime(next.open)}`,
+      detail: `Abre ${when} ${atTime(next.open)}`,
+      at: atTime(next.open),
+      minutesLeft: null,
     };
   }
 
-  return { isOpen: false, soon: false, label: "Cerrado", detail: "" };
+  return { isOpen: false, soon: false, label: "Cerrado", detail: "", at: null, minutesLeft: null };
 }

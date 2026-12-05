@@ -9,6 +9,7 @@ import SearchBar from "../../components/menu/SearchBar.jsx";
 import CategoryTabs from "../../components/menu/CategoryTabs.jsx";
 import MenuSection from "../../components/menu/MenuSection.jsx";
 import HoursTable from "../../components/info/HoursTable.jsx";
+import StatusNotice from "../../components/info/StatusNotice.jsx";
 import NotFound from "../NotFound/NotFound.jsx";
 import "./Menu.css";
 
@@ -81,6 +82,7 @@ function Menu({ menu }) {
 
       <div className="container menu-switch-bar">
         <MenuSwitch />
+        <StatusNotice hours={menu.hours} menuTitle={menu.title} />
       </div>
 
       {/* Barra fija con buscador y categorías (no aplica si el menú aún no tiene platillos) */}
