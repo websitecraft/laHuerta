@@ -1,4 +1,4 @@
-export const menuData = [
+export const menuManana = [
 
   // ================= ENTRADAS =================
   {
@@ -552,23 +552,5 @@ export const menuData = [
       image: "https://source.unsplash.com/800x600/?electrolyte,drink&sig=44"
     }
   ]
-},
-
-  // ================= MENÚ TARDE =================
-  {
-    category: "Menú de la tarde",
-    items: [
-      {
-        name: "Parrillada",
-        description: "Arrachera en tasajo picaña en tasajo, chistorra, chorizo corona, quesadilla, sope, queso fundido, nopales, cebolla cambray, chile jalapeño y guacamole",
-        price: 850,
-        image: "https://images.unsplash.com/photo-1555992336-03a23c7b20ee"
-      },
-      {
-        name: "Media parrillada",
-        price: 500,
-        image: "https://images.unsplash.com/photo-1555992336-03a23c7b20ee"
-      }
-    ]
-  }
+}
 ];

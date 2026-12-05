@@ -1,25 +1,30 @@
 import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 
 import Navbar from "./Navbar.jsx";
 import Footer from "./Footer.jsx";
 
-// Páginas que no muestran el navbar superior (tienen su propio encabezado)
-const PAGES_WITHOUT_NAVBAR = ["/"];
+// Estructura común de las páginas: navbar arriba (opcional) y footer abajo.
+// navbar={false} se usa en el menú y en los platillos, que tienen su propio encabezado.
+export default function Layout({ navbar = true }) {
+  const { pathname, state } = useLocation();
+  const scrollTarget = state?.scrollTo; // el menú se desplaza solo a esa categoría
+  const navigationType = useNavigationType();
 
-// Estructura común de todas las páginas: navbar arriba, footer abajo.
-export default function Layout() {
-  const { pathname } = useLocation();
-  const showNavbar = !PAGES_WITHOUT_NAVBAR.includes(pathname);
-
-  // Al cambiar de página, volver al inicio.
+  // Nosotros manejamos el scroll (el navegador lo haría mal en una página de React)
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    window.history.scrollRestoration = "manual";
+  }, []);
+
+  // Al abrir otra página, empezar arriba. Con "atrás" no, para que el menú
+  // pueda regresar al punto donde estaba.
+  useEffect(() => {
+    if (navigationType !== "POP" && !scrollTarget) window.scrollTo(0, 0);
+  }, [pathname, navigationType, scrollTarget]);
 
   return (
     <>
-      {showNavbar && <Navbar />}
+      {navbar && <Navbar />}
       <Outlet />
       <Footer />
     </>

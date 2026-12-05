@@ -37,13 +37,20 @@
 }
 
 /* ===== HORARIO ===== */
-.contact-status {
-  margin-top: 20px;
+.contact-schedule {
+  margin-top: 28px;
+}
+
+.contact-schedule h4 {
+  margin-bottom: 8px;
+  color: #222;
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .contact-hours {
   max-width: 320px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 @media (max-width: 767px) {

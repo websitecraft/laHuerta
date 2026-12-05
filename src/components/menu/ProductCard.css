@@ -8,14 +8,14 @@
   border-radius: 14px;
   background: #fff;
   color: inherit;
-  font: inherit;
   text-align: left;
-  cursor: pointer;
+  text-decoration: none;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .product-card:hover,
 .product-card:focus-visible {
+  color: inherit;
   box-shadow: 0 6px 18px rgba(70, 49, 41, 0.12);
   transform: translateY(-2px);
 }

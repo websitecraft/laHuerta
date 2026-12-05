@@ -1,0 +1,25 @@
+/* Mismo estilo que el bloque "Muy pronto": cubiertos y mensaje centrado */
+.status-notice {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 28px 0 8px;
+  text-align: center;
+  color: #666;
+}
+
+.status-notice > i {
+  margin-bottom: 12px;
+  font-size: 2.5rem;
+  color: #cfc6b8;
+}
+
+.status-notice h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.status-notice p {
+  margin: 8px 0 0;
+}

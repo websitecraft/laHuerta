@@ -4,9 +4,9 @@ import logo from "../../assets/images/logo.jpg";
 import portada from "../../assets/images/portada.jpg";
 import "./StoreHeader.css";
 
-// Encabezado del menú: portada, logo, nombre, estado (abierto/cerrado),
-// dirección y botones de contacto y redes.
-export default function StoreHeader() {
+// Encabezado: portada, logo, nombre, dirección y botones de contacto y redes.
+// Si se indica un menú, muestra junto al nombre si ese menú está abierto o cerrado.
+export default function StoreHeader({ menu }) {
   const { address, phone, phoneLink } = siteInfo.contact;
 
   return (
@@ -19,7 +19,7 @@ export default function StoreHeader() {
         <div className="store-text">
           <div className="store-title">
             <h1 className="store-name">{siteInfo.name}</h1>
-            <OpenStatus />
+            {menu && <OpenStatus hours={menu.hours} title={`Horario · ${menu.name}`} />}
           </div>
           <p className="store-tagline">{siteInfo.tagline}</p>
           <p className="store-address">

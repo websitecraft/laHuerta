@@ -1,4 +1,5 @@
 import { siteInfo } from "../../data/siteInfo.js";
+import { menus } from "../../data/menus.js";
 import ContactForm from "../../components/contact/ContactForm.jsx";
 import OpenStatus from "../../components/info/OpenStatus.jsx";
 import HoursTable from "../../components/info/HoursTable.jsx";
@@ -34,12 +35,16 @@ export default function Contact() {
               <i className="fas fa-envelope"></i> <a href={`mailto:${email}`}>{email}</a>
             </p>
 
-            <div className="contact-status">
-              <OpenStatus />
-            </div>
-            <div className="contact-hours">
-              <HoursTable />
-            </div>
+            {/* Horario de cada menú (mañana y tarde / noche) */}
+            {menus.map((menu) => (
+              <div key={menu.id} className="contact-schedule">
+                <h4>{menu.title}</h4>
+                <OpenStatus hours={menu.hours} title={`Horario · ${menu.name}`} />
+                <div className="contact-hours">
+                  <HoursTable hours={menu.hours} title="Horario" />
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Formulario */}

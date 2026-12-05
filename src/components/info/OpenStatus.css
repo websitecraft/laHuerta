@@ -43,8 +43,9 @@
   animation: open-pulse 2s infinite;
 }
 
-/* Cierra en menos de 30 minutos */
-.open-status-closing {
+/* Cierra o abre en menos de 1 hora */
+.open-status-closing,
+.open-status-opening {
   background: #fff4e0;
   color: #a35c00;
 }
