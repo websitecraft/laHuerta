@@ -1,7 +1,7 @@
 /* ===== GENERAL ===== */
 html {
   scroll-behavior: smooth;
-} 
+}
 
 body {
   background: #faf8f4;
@@ -9,11 +9,7 @@ body {
   color: #2b2b2b;
 }
 
-
-/* ===== SECCIÓN ===== */
-
-
-/* ===== TÍTULO MÁS FINO ===== */
+/* ===== TÍTULOS DE CATEGORÍA ===== */
 
 .menu-title-bistro {
   font-size: 2.8rem;
@@ -26,14 +22,18 @@ body {
 }
 
 .menu-title-bistro-description {
-font-size: 0.8rem;
-text-align: center;
-font-weight: 700;
-margin-bottom: 3rem;
-letter-spacing: 4px;
-font-family: 'Playfair Display', serif;
-color: #3e3e3e;
-margin-top: -3rem;
+  font-size: 0.8rem;
+  text-align: center;
+  font-weight: 700;
+  margin-top: -3rem;
+  margin-bottom: 3rem;
+  letter-spacing: 4px;
+  font-family: 'Playfair Display', serif;
+  color: #3e3e3e;
+}
+
+.menu-category-bistro {
+  margin-top: 50px;
 }
 
 /* ===== LISTA ===== */
@@ -43,14 +43,13 @@ margin-top: -3rem;
   grid-template-columns: repeat(2, 1fr);
   gap: 2.5rem 3rem; /* fila / columna */
 }
+
 @media (max-width: 900px) {
   .menu-bistro-list {
     grid-template-columns: 1fr;
   }
 }
-.menu-bistro-item {
-  break-inside: avoid;
-}
+
 /* ===== ITEM (sin card, más limpio) ===== */
 
 .menu-bistro-item {
@@ -59,8 +58,14 @@ margin-top: -3rem;
   align-items: flex-start;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid #e5e2dc;
+  break-inside: avoid;
+  transition: transform 0.2s ease;
 }
 
+/* hover suave (entra y sale con animación) */
+.menu-bistro-item:hover {
+  transform: translateX(6px);
+}
 
 /* ===== IMAGEN CIRCULAR ===== */
 
@@ -70,8 +75,8 @@ margin-top: -3rem;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
+  cursor: zoom-in;
 }
-
 
 /* ===== CONTENIDO ===== */
 
@@ -79,9 +84,7 @@ margin-top: -3rem;
   flex: 1;
 }
 
-
 /* nombre + precio + puntos */
-
 .bistro-header {
   display: flex;
   align-items: baseline;
@@ -93,64 +96,32 @@ margin-top: -3rem;
   font-weight: 700;
 }
 
-
 /* línea punteada automática */
-
 .dots {
   flex: 1;
   border-bottom: 2px dotted #cfcac3;
   transform: translateY(-4px);
 }
 
-
 /* precio */
-
 .price {
   font-weight: 700;
   color: #8d6e63;
   white-space: nowrap;
 }
 
-
 /* descripción */
-
 .bistro-content p {
   margin-top: 6px;
   font-size: 0.95rem;
   color: #666;
 }
 
-
-/* ===== HOVER SUAVE ===== */
-
-.menu-bistro-item:hover {
-  transform: translateX(6px);
-  transition: 0.2s ease;
-}
-
-
-/* ===== RESPONSIVE ===== */
-
-@media (max-width: 600px) {
-  .menu-bistro-item {
-    gap: 1rem;
-  }
-
-  .bistro-img {
-    width: 70px;
-    height: 70px;
-  }
-
-  .menu-title-bistro {
-    font-size: 2.2rem;
-  }
-}
-
-
+/* ===== SUBMENÚ DE CATEGORÍAS ===== */
 
 .menu-nav {
   position: sticky;
-  top: 79px;
+  top: 79px; /* valor de respaldo; menu2.js lo ajusta a la altura real del navbar */
   z-index: 1;
 
   display: flex;
@@ -180,16 +151,7 @@ margin-top: -3rem;
   color: #fff;
 }
 
-
-.menu-category-bistro {
-  margin-top: 50px;
-}
-
-
-
-
-
-
+/* ===== MODAL DE IMAGEN ===== */
 
 .image-modal {
   display: none;
@@ -205,7 +167,7 @@ margin-top: -3rem;
 
 .image-modal-content {
   display: block;
-  margin: 100px auto auto ;
+  margin: 100px auto auto;
   max-width: 90%;
   max-height: 80%;
   border-radius: 10px;
@@ -218,4 +180,21 @@ margin-top: -3rem;
   color: white;
   font-size: 40px;
   cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+  .menu-bistro-item {
+    gap: 1rem;
+  }
+
+  .bistro-img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .menu-title-bistro {
+    font-size: 2.2rem;
+  }
 }
