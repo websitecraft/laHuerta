@@ -2,6 +2,8 @@
 
 export const siteInfo = {
   name: "La Huerta",
+  // Dirección pública del sitio (para la vista previa al compartir en WhatsApp/Facebook)
+  url: "https://websitecraft.github.io/laHuerta/",
   tagline: "Cocina Económica",
   description:
     "La Huerta es un restaurante que ofrece comida fresca, ingredientes naturales y platillos hechos en casa.",

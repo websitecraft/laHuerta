@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+import { imageSrc } from "../../utils/image.js";
 import { getPriceLabel, hasChoices, productPath } from "../../utils/menu.js";
 import "./ProductCard.css";
 
@@ -24,8 +25,8 @@ export default function ProductCard({ item, menuId, categoryId }) {
       {showImage && (
         <img
           className="product-card-img"
-          src={item.image}
-          alt=""
+          src={imageSrc(item.image, 240)}
+          alt={item.name}
           loading="lazy"
           onError={() => setShowImage(false)}
         />

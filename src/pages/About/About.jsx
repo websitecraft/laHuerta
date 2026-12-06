@@ -1,7 +1,10 @@
 import { siteInfo } from "../../data/siteInfo.js";
 import "./About.css";
+import { usePageTitle } from "../../hooks/usePageTitle.js";
 
 export default function About() {
+  usePageTitle("Nosotros");
+
   return (
     <main className="page-section about-section container">
       <div className="row align-items-center">
@@ -19,7 +22,7 @@ export default function About() {
 
         <div className="col-lg-6 mb-4">
           <img
-            src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f"
+            src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=900&q=70&auto=format&fit=crop"
             className="img-fluid rounded"
             alt="Cocina natural"
           />

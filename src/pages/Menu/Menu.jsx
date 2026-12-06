@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigationType, useParams, useSearchParams } from
 
 import { findMenu, menus } from "../../data/menus.js";
 import { buildSections } from "../../utils/menu.js";
+import { usePageTitle } from "../../hooks/usePageTitle.js";
 import StoreHeader from "../../components/menu/StoreHeader.jsx";
 import MenuSwitch from "../../components/menu/MenuSwitch.jsx";
 import SearchBar from "../../components/menu/SearchBar.jsx";
@@ -73,6 +74,8 @@ function Menu({ menu }) {
     const top = results.getBoundingClientRect().top + window.scrollY - getOffset();
     if (window.scrollY > top) window.scrollTo({ top });
   }, [query, getOffset]);
+
+  usePageTitle(menu.title);
 
   const otherMenu = menus.find((m) => m.id !== menu.id);
 

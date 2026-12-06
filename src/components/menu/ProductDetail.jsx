@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { imageSrc } from "../../utils/image.js";
 import { getPriceLabel } from "../../utils/menu.js";
 import "./ProductDetail.css";
 
@@ -71,5 +72,5 @@ function ProductImage({ src, alt }) {
       </div>
     );
   }
-  return <img className="product-detail-img" src={src} alt={alt} onError={() => setOk(false)} />;
+  return <img className="product-detail-img" src={imageSrc(src, 900)} alt={alt} onError={() => setOk(false)} />;
 }

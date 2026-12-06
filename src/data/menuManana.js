@@ -14,7 +14,7 @@ export const menuManana = [
         name: "Frijoles refritos",
         description: "250 gramos de frijoles refritos acompañados de 60 gramos de panela",
         price: 85,
-        image: "https://www.sanborns.com.mx/c/restaurante/enc/base/fotos/frijoles-refritos-sanbornsmx.webp"
+        image: "" // sin foto por ahora
       },
       {
         name: "Fruta",
@@ -76,7 +76,7 @@ export const menuManana = [
         description: "Tortilla grande con ensalada verde",
         options: ["Pollo","Arrachera","Champiñones","Chorizo corona","Picaña","Chistorra","Mixta (máx 2)"],
         price: 65,
-        image: "https://www.vvsupremo.com/wp-content/uploads/2015/09/Skirt-Steak-Quesadilla-HC.jpg"
+        image: "https://images.unsplash.com/photo-1618040996337-56904b7850b9"
       },
       {
         name: "Huarache",
@@ -90,7 +90,7 @@ export const menuManana = [
         description: "Tortilla mediana recién hecha",
         options: ["Pollo","Arrachera","Bistec","Chorizo","Picaña","Chicharrón rojo","Chicharrón verde","Champiñón"],
         price: 35,
-        image: "https://elmejortaco.es/html5Upload/server/php/files/medium/02tacosmargaritacabroun1.jpg"
+        image: "https://images.unsplash.com/photo-1504544750208-dc0358e63f7f"
       },
       {
         name: "Taco de frijol refrito",
@@ -196,7 +196,7 @@ export const menuManana = [
   items: [
     {
       name: "Chilaquiles sencillos",
-      image: "https://www.cardamomo.news/img/2022/10/17/chilaquiles_sin_freir.jpg?__scale=w:1200,h:600,t:2",
+      image: "https://images.unsplash.com/photo-1640719028782-8230f1bdc42a",
       options: [
         { label: "Rojos/Verde", price: 85 },
         { label: "Poblanos", price: 95 }
@@ -287,7 +287,7 @@ export const menuManana = [
       name: "Enchiladas rojas",
       description: "3 piezas rellenas de pollo bañadas en salsa roja",
       price: 115,
-      image: "https://www.vvsupremo.com/wp-content/uploads/2016/02/900X570_Red-Enchiladas-Suizas.jpg"
+      image: "https://images.unsplash.com/photo-1534352956036-cd81e27dd615"
     },
     {
       name: "Enchiladas suizas",
@@ -352,19 +352,19 @@ export const menuManana = [
       name: "Tradicionales con fruta",
       description: "(2 hotcakes acompañados de 100 gramos de fruta de temporada)",
       price: 120,
-      image: "https://source.unsplash.com/800x600/?pancakes&sig=18"
+      image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445"
     },
     {
       name: "Fresas con crema",
-      description: "2 hotcakes bañados con fresas con crema)",
+      description: "2 hotcakes bañados con fresas con crema",
       price: 135,
-      image: "https://source.unsplash.com/800x600/?pancakes,strawberry&sig=19"
+      image: "https://images.unsplash.com/photo-1565299543923-37dd37887442"
     },
     {
       name: "Hotcakes de avena",
       description: "(2 hotcakes hechos con harina de avena, yogurt griego, chía, linaza, aceite de aguacate acompañados de miel de agave y 100 gramos de fruta de temporada) ",
       price: 145,
-      image: "https://source.unsplash.com/800x600/?healthy,pancakes&sig=20"
+      image: "https://images.unsplash.com/photo-1506084868230-bb9d95c24759"
     }
   ]
 },
@@ -376,25 +376,25 @@ export const menuManana = [
       name: "Frutos rojos",
       description: "Rellena de mermelada de frutos rojos de la casa, coronado con laminas de fresa, acompañado de 2 bolas de helado",
       price: 140,
-      image: "https://source.unsplash.com/800x600/?french,toast&sig=21"
+      image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929"
     },
     {
       name: "Nutella y fresas",
       description: "Rellena de crema de avellanas, coronado de laminas de fresa, acompañado de 2 bolas de helado",
       price: 140,
-      image: "https://source.unsplash.com/800x600/?nutella,toast&sig=22"
+      image: "https://images.unsplash.com/photo-1639108094328-2b94a49b1c2e"
     },
     {
       name: "Churro",
       description: "Espolvoreados de azúcar con canela, decorado con salsa de caramelo, chocolate kínder y dos bolas de nieve",
       price: 150,
-      image: "https://source.unsplash.com/800x600/?dessert,toast&sig=23"
+      image: "https://images.unsplash.com/photo-1624371414361-e670edf4898d"
     },
     {
       name: "Malvavisco",
       description: "Relleno de bombón fundido, coronado con plátano, bombón flameado, cajeta y 2 bolas de nieve",
       price: 150,
-      image: "https://source.unsplash.com/800x600/?marshmallow,dessert&sig=24"
+      image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb"
     }
   ]
 },
@@ -425,13 +425,13 @@ export const menuManana = [
         name: "Granjerito",
         description: " huevo al gusto, salchipapas, chilaquiles",
         price: 60,
-        image: "https://images.unsplash.com/photo-1600891963935-c1c0d9a1f9f5"
+        image: "https://images.unsplash.com/photo-1525351484163-7529414344d8"
       },
       {
         name: "Emplumado",
-        description: "120gramos de Fajitas de pechuga a la plancha o empanizada) acompañado de papas a la francesa",
+        description: "120 gramos de fajitas de pechuga (a la plancha o empanizada) acompañadas de papas a la francesa",
         price: 85,
-        image: "https://images.unsplash.com/photo-1606755962773-d324e9a13086"
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877"
       }
     ]
   },
@@ -444,112 +444,112 @@ export const menuManana = [
       name: "Café de olla refill",
       description: "Hecho con café de especialidad de origen local, piloncillo y perfumado con especias de la casa",
       price: 45,
-      image: "https://source.unsplash.com/800x600/?coffee&sig=25"
+      image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
     },
     {
       name: "Café americano refill",
       description: "Hecho con café de especialidad de origen local mediante método de recirculación",
       price: 40,
-      image: "https://source.unsplash.com/800x600/?black,coffee&sig=26"
+      image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd"
     },
     {
       name: "Café descafeinado refill",
       description: "Café soluble",
       price: 30,
-      image: "https://source.unsplash.com/800x600/?coffee,cup&sig=27"
+      image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574"
     },
     {
       name: "Té de sobre",
       description: "Manzanilla, hierbabuena, negro o verde",
       price: 25,
-      image: "https://source.unsplash.com/800x600/?tea&sig=28"
+      image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3"
     },
     {
       name: "Vaso de leche",
       description: "Entera o deslactosada",
       price: 28,
-      image: "https://source.unsplash.com/800x600/?milk&sig=29"
+      image: "https://images.unsplash.com/photo-1550583724-b2692b85b150"
     },
     {
       name: "Agua fresca del día refill",
       price: 30,
-      image: "https://source.unsplash.com/800x600/?fresh,drink&sig=30"
+      image: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87"
     },
     {
       name: "Vaso de jugo (335 ml)",
       description: "Verde, naranja, zanahoria, betabel o combinado",
       price: 48,
-      image: "https://source.unsplash.com/800x600/?juice&sig=31"
+      image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba"
     },
     {
       name: "Litro de jugo",
       description: "Verde, naranja, zanahoria, betabel o combinado",
       price: 70,
-      image: "https://source.unsplash.com/800x600/?juice,bottle&sig=32"
+      image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b"
     },
     {
       name: "Licuado 500 ml",
       description: "Frutos rojos, plátano, fresa o manzana canela (leche entera o deslactosada)",
       price: 55,
-      image: "https://source.unsplash.com/800x600/?smoothie&sig=33"
+      image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888"
     },
     {
       name: "Chocomilk 500 ml",
       description: "Leche entera o deslactosada",
       price: 60,
-      image: "https://source.unsplash.com/800x600/?chocolate,milk&sig=34"
+      image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699"
     },
     {
       name: "Naranjada 500 ml",
       price: 45,
-      image: "https://source.unsplash.com/800x600/?orange,drink&sig=35"
+      image: "https://images.unsplash.com/photo-1613478223719-2ab802602423"
     },
     {
       name: "Limonada 500 ml",
       price: 45,
-      image: "https://source.unsplash.com/800x600/?lemonade&sig=36"
+      image: "https://images.unsplash.com/photo-1621263764928-df1444c5e859"
     },
     {
       name: "Refresco Coca 600 ml",
       description: "Coca, Coca Zero, Coca Light, Fanta, Sprite, Sidral Mundet, Fresca",
       price: 32,
-      image: "https://source.unsplash.com/800x600/?soda&sig=37"
+      image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97"
     },
     {
       name: "Refresco Pepsi 600 ml",
       description: "Pepsi, 7Up, Mirinda, Manzanita, Squirt",
       price: 32,
-      image: "https://source.unsplash.com/800x600/?soft,drink&sig=38"
+      image: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e"
     },
     {
       name: "Tonicol 600 ml",
       price: 35,
-      image: "https://source.unsplash.com/800x600/?soda,bottle&sig=39"
+      image: "https://images.unsplash.com/photo-1581636625402-29b2a704ef13"
     },
     {
       name: "Topo Chico 600 ml",
       price: 33,
-      image: "https://source.unsplash.com/800x600/?mineral,water&sig=40"
+      image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd"
     },
     {
       name: "Fuze Tea 600 ml",
       price: 31,
-      image: "https://source.unsplash.com/800x600/?iced,tea&sig=41"
+      image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc"
     },
     {
       name: "Botella de agua natural Ciel 600 ml",
       price: 15,
-      image: "https://source.unsplash.com/800x600/?water,bottle&sig=42"
+      image: "https://images.unsplash.com/photo-1564419320461-6870880221ad"
     },
     {
       name: "Powerade 500 ml",
       price: 37,
-      image: "https://source.unsplash.com/800x600/?sports,drink&sig=43"
+      image: "https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38"
     },
     {
       name: "Electrolit 625 ml",
       price: 33,
-      image: "https://source.unsplash.com/800x600/?electrolyte,drink&sig=44"
+      image: "https://images.unsplash.com/photo-1600718374662-0483d2b9da44"
     }
   ]
 }

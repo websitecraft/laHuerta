@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { findMenu } from "../../data/menus.js";
 import { siteInfo } from "../../data/siteInfo.js";
 import { findProduct } from "../../utils/menu.js";
+import { usePageTitle } from "../../hooks/usePageTitle.js";
 import ProductDetail from "../../components/menu/ProductDetail.jsx";
 import ProductCard from "../../components/menu/ProductCard.jsx";
 import NotFound from "../NotFound/NotFound.jsx";
@@ -20,14 +21,7 @@ export default function Product() {
   const product = menu && findProduct(menu.categories, categoria, platillo);
   const itemName = product?.item.name;
 
-  // Título de la pestaña del navegador
-  useEffect(() => {
-    if (!itemName) return;
-    document.title = `${itemName} | ${siteInfo.name}`;
-    return () => {
-      document.title = siteInfo.name;
-    };
-  }, [itemName]);
+  usePageTitle(itemName);
 
   // Fondo beige, igual que el menú
   useEffect(() => {
