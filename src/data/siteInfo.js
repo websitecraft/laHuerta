@@ -13,7 +13,7 @@ export const siteInfo = {
     "La Huerta es un restaurante que ofrece comida fresca, ingredientes naturales y platillos hechos en casa.",
 
   contact: {
-    address: "Calle Mariano Abasolo 1143, Col. La Huerta, 63070",
+    address: "Abasolo #1143, Fracc. Huerta Residencial, 63070 Tepic, Nay.",
     phone: "333 456 0634",
     phoneLink: "+523334560634",
     whatsapp,

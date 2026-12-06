@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 import { siteInfo } from "../../data/siteInfo.js";
-import logo from "../../assets/images/logo.jpg";
+import logo from "../../assets/images/logo.svg";
 import "./Navbar.css";
 
 const links = [

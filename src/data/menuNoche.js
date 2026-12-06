@@ -162,7 +162,11 @@ export const menuNoche = [
         tags: ["popular"],
         image: img("1524351199678-941a58a3df50"),
       },
-      { name: "Pastel de zanahoria", price: 75, image: "" },
+      {
+        name: "Pastel de zanahoria",
+        price: 75,
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/2021-11-26_15_10_20_A_large_slice_of_carrot_cake_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg/960px-2021-11-26_15_10_20_A_large_slice_of_carrot_cake_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+      },
       { name: "Cake irlandés", price: 69, image: img("1571115177098-24ec42ed204d") },
     ],
   },

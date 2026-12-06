@@ -219,7 +219,12 @@ export const menuManana = [
   {
     category: "Sábados y domingos",
     description: "Solo fines de semana",
-    items: [{ name: "Menudo blanco", price: 120, tags: ["nuevo"], image: "" }],
+    items: [{
+        name: "Menudo blanco",
+        price: 120,
+        tags: ["nuevo"],
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Bowl_of_menudo_stew.jpg/960px-Bowl_of_menudo_stew.jpg",
+      }],
   },
 
   // ================= BEBIDAS =================

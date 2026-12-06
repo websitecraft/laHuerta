@@ -9,7 +9,7 @@ import ProductDetail from "../../components/menu/ProductDetail.jsx";
 import ProductCard from "../../components/menu/ProductCard.jsx";
 import WhatsAppOrderButton from "../../components/menu/WhatsAppOrderButton.jsx";
 import NotFound from "../NotFound/NotFound.jsx";
-import logo from "../../assets/images/logo.jpg";
+import logo from "../../assets/images/logo.svg";
 import "../../components/menu/MenuSection.css"; // estilos de .menu-grid
 import "./Product.css";
 

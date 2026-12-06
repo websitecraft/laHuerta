@@ -1,6 +1,6 @@
 import { siteInfo } from "../../data/siteInfo.js";
 import OpenStatus from "../info/OpenStatus.jsx";
-import logo from "../../assets/images/logo.jpg";
+import logo from "../../assets/images/logo.svg";
 import portada from "../../assets/images/portada.jpg";
 import "./StoreHeader.css";
 

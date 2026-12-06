@@ -30,7 +30,7 @@ src/
 │                            StatusNotice (mensaje de "abrimos/cerramos pronto")
 ├── pages/                   una carpeta por página, con su JSX y su CSS
 │   ├── Home/  Menu/  Product/  About/  Contact/  NotFound/
-├── assets/images/           logo y foto de portada
+├── assets/images/           logo (logo.svg), logo anterior (logo-anterior.jpg, sin usar) y portada
 ├── data/
 │   ├── menus.js             los dos menús (mañana y tarde/noche): nombre, foto y horario
 │   ├── menuManana.js        platillos del menú de la mañana (menú impreso vigente)
