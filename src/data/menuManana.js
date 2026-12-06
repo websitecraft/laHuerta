@@ -18,12 +18,14 @@ export const menuManana = [
       },
       {
         name: "Fruta",
+        tags: ["vegetariano"],
         description: "300 gr de fruta de temporada",
         price: 60,
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr6-AQrjZiGZMSpL2I683JT5YpiJKEVk5xuA&s"
       },
       {
         name: "Yogurt con fruta",
+        tags: ["vegetariano"],
         description: "350 gramos de fruta de temporada con granola y yogurt natural",
         price: 85,
         extras: {
@@ -46,6 +48,7 @@ export const menuManana = [
       },
       {
         name: "Guacamole",
+        tags: ["popular", "vegetariano"],
         description: "250 gramos de aguacate con cebolla, jitomate, cilantro, pepino y limón",
         note: "Opcional con chile serrano",
         price: 90,
@@ -80,6 +83,7 @@ export const menuManana = [
       },
       {
         name: "Huarache",
+        tags: ["picante"],
         description: "Base de maíz con frijol, lechuga, queso, crema, cebolla y cilantro",
         options: ["Chorizo","Chistorra","Bistec","Arrachera","Picaña","Pollo","Guisos de la huerta","Champiñones"],
         price: 115,
@@ -120,7 +124,7 @@ export const menuManana = [
      { name: "Mollete Azucarado", description: "Mantequilla, azúcar y canela", price: 55, image: "https://img.freepik.com/fotos-premium/molletes-dulces-bolillo-mantequilla-azucar-comida-tradicional-mexicana_338367-3107.jpg" },
       { name: "Mollete Endulzado", description: "Mantequilla con mermelada, miel, cajeta, etc.", price: 65, image: "https://www.cocinadelirante.com/800x600/filters:format(webp):quality(75)/sites/default/files/images/2022/09/molletes-dulces-con-mermelada.jpg" },
       { name: "Mollete Nata", description: "Nata, azúcar y canela", price: 70, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc8_OP4PR7J1hystfTY9EJq299lwO5Ra65mA&s" },
-      { name: "Mollete Volcano", description: "Mantequilla, fresa y crema de avellanas", price: 80, image: "https://i0.wp.com/thehappening.com/wp-content/uploads/2018/07/receta-molletes-dulces-fruta-nutella.jpg?fit=1024%2C694&ssl=1" },
+      { name: "Mollete Volcano", tags: ["nuevo"], description: "Mantequilla, fresa y crema de avellanas", price: 80, image: "https://i0.wp.com/thehappening.com/wp-content/uploads/2018/07/receta-molletes-dulces-fruta-nutella.jpg?fit=1024%2C694&ssl=1" },
   ]
 
 },
@@ -131,7 +135,7 @@ export const menuManana = [
       { name: "Mollete Especial", description: "Frijol, queso y proteína", price: 80, image: "https://editorialtelevisa.brightspotcdn.com/4e/c3/253d03ab47f9b20ec754eb6ae0d9/molletes-de-chorizo-y-queso.JPG" },
       { name: "Mollete Mexa", description: "Frijol, queso, chorizo, morrón, elote y arrachera", price: 85, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1y-y-u8mhDxrMi1gAJn82rkby9PriB4EaHg&s" },
       { name: "Mollete Regio", description: "Frijol, queso, tocino, chistorra y arrachera", price: 90, image: "https://bafar.com/wp-content/uploads/2023/06/recetas-featured-molletes.jpg" },
-      { name: "Mollete Huerta", description: "Frijol, queso, champiñón, morrón, elote y espinaca", price: 90, image: "https://cdn.avena.io/avena-recipes-v2/2025/08/1755821812653.jpeg" }
+      { name: "Mollete Huerta", tags: ["popular", "vegetariano"], description: "Frijol, queso, champiñón, morrón, elote y espinaca", price: 90, image: "https://cdn.avena.io/avena-recipes-v2/2025/08/1755821812653.jpeg" }
     ]
 }
 
@@ -145,6 +149,7 @@ export const menuManana = [
   items: [
     {
       name: "Club sándwich",
+      tags: ["popular"],
       description: "Dos sándwich de pan de masa madre, jamón, queso, lechuga, mayonesa, jitomate, aguacate y cebolla acompañado de papas a la francesa",
       price: 130,
       image: "https://images.unsplash.com/photo-1553909489-cd47e0907980"
@@ -185,6 +190,7 @@ export const menuManana = [
     },
     {
       name: "Toast de salmón",
+      tags: ["nuevo"],
       description: "2 piezas de pan semi tostado",
       image: "https://www.shutterstock.com/image-photo/bruschetta-salmon-on-white-background-260nw-2686420797.jpg"
     }
@@ -196,6 +202,7 @@ export const menuManana = [
   items: [
     {
       name: "Chilaquiles sencillos",
+      tags: ["popular", "picante"],
       image: "https://images.unsplash.com/photo-1640719028782-8230f1bdc42a",
       options: [
         { label: "Rojos/Verde", price: 85 },
@@ -204,6 +211,7 @@ export const menuManana = [
     },
     {
       name: "Chilaquiles con huevo (2 piezas)",
+      tags: ["popular"],
       description: "Huevo estrellado, revuelto o cocido",
       image: "https://tofuu.getjusto.com/orioneat-local/resized2/REJdYyCbdDrfueZBr-2400-x.webp",
       options: [
@@ -242,6 +250,7 @@ export const menuManana = [
     },
     {
       name: "Carne con chile",
+      tags: ["picante"],
       description: "120 gramos de fajitas de res, guisadas en salsa roja de la casa",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1DTxgVDdYhcu-DHEkVcUHJWcC2R9D7al9yA&s"
     },
@@ -252,6 +261,7 @@ export const menuManana = [
     },
     {
       name: "Chicharrón en salsa",
+      tags: ["picante"],
       description: "120 gramos de chicharrón en salsa roja o verde",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa8FBFDJsxZEY5Dwe_l0z3BHx5BaGSAeSl5A&s",
       options: [
@@ -279,6 +289,7 @@ export const menuManana = [
     },
     {
       name: "Desayuno americano",
+      tags: ["popular"],
       description: "2 piezas de hotcakes, 2 huevos estrellados o revueltos, 2 tiras de tocino, miel de maple y 150gr de fruta de temporada",
       price: 145,
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp2v8rvzfQVzvgSyd0B8ej1WuaAFYcbgU8Og&s"
@@ -291,6 +302,7 @@ export const menuManana = [
     },
     {
       name: "Enchiladas suizas",
+      tags: ["popular"],
       description: "3 piezas de pollo gratinadas, bañadas en una salsa verde",
       price: 125,
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-eqhydYfdU_hGiU2jew-TXxWtd0Om1yHucg&s"
@@ -308,6 +320,7 @@ export const menuManana = [
     },
     {
       name: "Omelette veggie",
+      tags: ["vegetariano"],
       description: "2 piezas de huevo, relleno de queso gratinado, salchicha y jamón, acompañado de 2 complementos (Ensalada verde, frijol refrito o chilaquil verde o rojo)",
       price: 130,
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1JHnNSFmCnbFiyawuN-ATy4Ru7ykS8KpYOw&s"
@@ -332,12 +345,14 @@ export const menuManana = [
     },
     {
       name: "Ensalada griega",
+      tags: ["vegetariano"],
       description: "(base de lechuga, espinaca, zanahoria, arandano, almendra fileteada pollo o huevo, yogurt griego)",
       price: 140,
       image: "https://veggiefestchicago.org/wp-content/uploads/2021/06/21-salad.jpg"
     },
     {
       name: "Ensalada Poseidon",
+      tags: ["nuevo"],
       description: "(Base de lechuga, salmon o atun a la plancha, mix de frutos secos, apio, manzana roja, aguacate vinagreta)",
       price: 290,
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKDzSHivPUrNeAcVA6QMfL-CLxTIKrvCnffw&s"
@@ -356,6 +371,7 @@ export const menuManana = [
     },
     {
       name: "Fresas con crema",
+      tags: ["popular"],
       description: "2 hotcakes bañados con fresas con crema",
       price: 135,
       image: "https://images.unsplash.com/photo-1565299543923-37dd37887442"
@@ -380,6 +396,7 @@ export const menuManana = [
     },
     {
       name: "Nutella y fresas",
+      tags: ["nuevo"],
       description: "Rellena de crema de avellanas, coronado de laminas de fresa, acompañado de 2 bolas de helado",
       price: 140,
       image: "https://images.unsplash.com/photo-1639108094328-2b94a49b1c2e"

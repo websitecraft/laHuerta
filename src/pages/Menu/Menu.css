@@ -1,7 +1,8 @@
-/* Fondo beige solo en la página del menú (Menu.jsx agrega la clase al body) */
-body.menu-page {
-  background: #faf8f4;
-  color: #2b2b2b;
+/* Los colores de fondo y texto vienen del estilo del menú (styles/themes.css) */
+
+/* Al cambiar de menú, el contenido entra con una animación suave */
+.menu-content {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* ===== SELECTOR MAÑANA / TARDE-NOCHE ===== */
@@ -22,9 +23,11 @@ body.menu-page {
   top: 0;
   z-index: 10;
   padding-top: 12px;
-  background: #fff;
-  border-top: 1px solid #eee;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 6px 16px var(--shadow);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
 }
 
 .menu-toolbar .search-bar {
@@ -40,13 +43,14 @@ body.menu-page {
 .menu-empty {
   padding: 80px 20px;
   text-align: center;
-  color: #777;
+  color: var(--muted);
 }
 
 .menu-empty i {
   margin-bottom: 12px;
   font-size: 2.5rem;
-  color: #cfc6b8;
+  color: var(--accent);
+  opacity: 0.6;
 }
 
 .menu-empty p {
@@ -59,20 +63,21 @@ body.menu-page {
   margin: 0 auto;
   padding: 56px 0 24px;
   text-align: center;
-  color: #666;
+  color: var(--muted);
 }
 
 .menu-soon > i {
   margin-bottom: 12px;
   font-size: 2.5rem;
-  color: #cfc6b8;
+  color: var(--accent);
+  opacity: 0.6;
 }
 
 .menu-soon h2 {
   font-family: 'Playfair Display', serif;
   font-size: 1.8rem;
   font-weight: 700;
-  color: #222;
+  color: var(--text-strong);
 }
 
 .menu-soon p {
@@ -82,8 +87,8 @@ body.menu-page {
 .menu-soon-hours {
   margin: 24px 0;
   padding: 16px 20px;
-  border: 1px solid #ece8e1;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   text-align: left;
 }

@@ -16,13 +16,14 @@ export const menuNoche = [
     description: "Tortilla de maíz hecha a mano, con cebolla, cilantro y salsas de la casa",
     items: [
       { name: "Taco de asada", price: 25, image: img("1599974579688-8dbdd335c77f") },
-      { name: "Taco al pastor", description: "Con piña asada", price: 22, image: img("1565299585323-38d6b0865b47") },
+      { name: "Taco al pastor", tags: ["popular"], description: "Con piña asada", price: 22, image: img("1565299585323-38d6b0865b47") },
       { name: "Taco de arrachera", price: 32, image: img("1613514785940-daed07799d9b") },
-      { name: "Taco de chorizo", price: 22, image: img("1551504734-5ee1c4a1479b") },
+      { name: "Taco de chorizo", tags: ["picante"], price: 22, image: img("1551504734-5ee1c4a1479b") },
       { name: "Taco de tripa", description: "Dorada al gusto", price: 28, image: img("1599974579688-8dbdd335c77f") },
-      { name: "Taco campechano", description: "Asada con chorizo", price: 27, image: img("1613514785940-daed07799d9b") },
+      { name: "Taco campechano", tags: ["nuevo"], description: "Asada con chorizo", price: 27, image: img("1613514785940-daed07799d9b") },
       {
         name: "Orden de 5 tacos",
+        tags: ["popular"],
         description: "Acompañada de cebollitas asadas y frijoles charros",
         options: [
           { label: "Asada", price: 115 },
@@ -39,16 +40,17 @@ export const menuNoche = [
   {
     category: "Gringas y quesadillas",
     items: [
-      { name: "Gringa de pastor", description: "Tortilla de harina, queso gratinado y pastor con piña", price: 55, image: img("1618040996337-56904b7850b9") },
+      { name: "Gringa de pastor", tags: ["popular"], description: "Tortilla de harina, queso gratinado y pastor con piña", price: 55, image: img("1618040996337-56904b7850b9") },
       { name: "Gringa de asada", description: "Tortilla de harina, queso gratinado y asada", price: 60, image: img("1618040996337-56904b7850b9") },
       {
         name: "Quesadilla",
+        tags: ["vegetariano"],
         description: "Tortilla de maíz o harina con queso",
         price: 35,
         extras: { label: "Agrega guisado", price: 15, items: ["Asada", "Pastor", "Chorizo"] },
         image: img("1618040996337-56904b7850b9")
       },
-      { name: "Volcán", description: "Tostada con queso gratinado y carne al gusto", price: 30, image: img("1599974579688-8dbdd335c77f") }
+      { name: "Volcán", tags: ["nuevo"], description: "Tostada con queso gratinado y carne al gusto", price: 30, image: img("1599974579688-8dbdd335c77f") }
     ]
   },
 
@@ -58,6 +60,7 @@ export const menuNoche = [
     items: [
       {
         name: "Parrillada",
+        tags: ["popular"],
         description: "Arrachera en tasajo picaña en tasajo, chistorra, chorizo corona, quesadilla, sope, queso fundido, nopales, cebolla cambray, chile jalapeño y guacamole",
         price: 850,
         image: img("1544025162-d76694265947")
@@ -67,9 +70,9 @@ export const menuNoche = [
         price: 500,
         image: img("1544025162-d76694265947")
       },
-      { name: "Queso fundido con chorizo", description: "Con tortillas de harina", price: 95, image: img("1513456852971-30c0b8199d4d") },
-      { name: "Nachos", description: "Totopos con queso, frijoles, pico de gallo, crema y jalapeños", price: 90, image: img("1513456852971-30c0b8199d4d") },
-      { name: "Papas a la francesa", price: 60, image: img("1573080496219-bb080dd4f877") }
+      { name: "Queso fundido con chorizo", tags: ["picante"], description: "Con tortillas de harina", price: 95, image: img("1513456852971-30c0b8199d4d") },
+      { name: "Nachos", tags: ["picante"], description: "Totopos con queso, frijoles, pico de gallo, crema y jalapeños", price: 90, image: img("1513456852971-30c0b8199d4d") },
+      { name: "Papas a la francesa", tags: ["vegetariano"], price: 60, image: img("1573080496219-bb080dd4f877") }
     ]
   },
 
@@ -87,7 +90,7 @@ export const menuNoche = [
         image: img("1556679343-c7306c1976bc")
       },
       { name: "Limonada natural", price: 35, image: img("1621263764928-df1444c5e859") },
-      { name: "Limonada mineral", price: 40, image: img("1513558161293-cdaf765ed2fd") },
+      { name: "Limonada mineral", tags: ["nuevo"], price: 40, image: img("1513558161293-cdaf765ed2fd") },
       { name: "Refresco de lata", price: 28, image: img("1622483767028-3f66f32aef97") }
     ]
   },
@@ -103,6 +106,7 @@ export const menuNoche = [
       { name: "Chocolate caliente", price: 45, image: img("1542990253-0d0f5be5f0ed") },
       {
         name: "Frappé",
+        tags: ["popular", "nuevo"],
         options: ["Moka", "Cajeta", "Vainilla", "Oreo"],
         price: 65,
         image: img("1461023058943-07fcbe16d735")
@@ -114,7 +118,7 @@ export const menuNoche = [
   {
     category: "Postres",
     items: [
-      { name: "Churros con cajeta", description: "Orden de 4 piezas", price: 45, image: img("1624371414361-e670edf4898d") },
+      { name: "Churros con cajeta", tags: ["popular"], description: "Orden de 4 piezas", price: 45, image: img("1624371414361-e670edf4898d") },
       { name: "Pastel de chocolate", description: "Rebanada", price: 55, image: img("1578985545062-69928b1d9587") }
     ]
   }

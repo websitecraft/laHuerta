@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { imageSrc } from "../../utils/image.js";
 import { getPriceLabel } from "../../utils/menu.js";
+import TagBadges from "./TagBadges.jsx";
 import "./ProductDetail.css";
 
 // Ficha completa de un platillo: foto grande, precio, descripción, nota, opciones y extras.
@@ -15,6 +16,7 @@ export default function ProductDetail({ item, categoryTitle, children }) {
 
       <div className="product-detail-info">
         {categoryTitle && <p className="product-detail-category">{categoryTitle}</p>}
+        <TagBadges item={item} className="product-detail-tags" />
         <h1 className="product-detail-name">{item.name}</h1>
 
         {price && <p className="product-detail-price">{price}</p>}

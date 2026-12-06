@@ -12,6 +12,7 @@ export const menus = [
   {
     id: "manana", // aparece en la dirección: /manana
     name: "Mañana",
+    icon: "fa-sun", // ícono del selector de menú (Font Awesome)
     title: "Menú de la mañana",
     description: "Desayunos y cocina económica",
     image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666", // foto de prueba
@@ -29,6 +30,7 @@ export const menus = [
   {
     id: "noche", // aparece en la dirección: /noche
     name: "Tarde / Noche",
+    icon: "fa-moon",
     title: "Menú de la tarde y noche",
     description: "Tacos, bebidas y cafés",
     image: portada,

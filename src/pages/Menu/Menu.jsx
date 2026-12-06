@@ -4,11 +4,13 @@ import { Link, useLocation, useNavigationType, useParams, useSearchParams } from
 import { findMenu, menus } from "../../data/menus.js";
 import { buildSections } from "../../utils/menu.js";
 import { usePageTitle } from "../../hooks/usePageTitle.js";
+import { useBodyTheme } from "../../hooks/useBodyTheme.js";
 import StoreHeader from "../../components/menu/StoreHeader.jsx";
 import MenuSwitch from "../../components/menu/MenuSwitch.jsx";
 import SearchBar from "../../components/menu/SearchBar.jsx";
 import CategoryTabs from "../../components/menu/CategoryTabs.jsx";
 import MenuSection from "../../components/menu/MenuSection.jsx";
+import FeaturedCarousel from "../../components/menu/FeaturedCarousel.jsx";
 import HoursTable from "../../components/info/HoursTable.jsx";
 import StatusNotice from "../../components/info/StatusNotice.jsx";
 import NotFound from "../NotFound/NotFound.jsx";
@@ -18,10 +20,27 @@ import "./Menu.css";
 export default function MenuPage() {
   const { menu: menuId } = useParams();
   const menu = findMenu(menuId);
+
+  // Colores de este menú en toda la página (claro de mañana, oscuro de noche)
+  useBodyTheme(menu?.id ?? "manana");
+
   if (!menu) return <NotFound />;
 
-  // key: al cambiar de menú la página empieza de cero (scroll, búsqueda, pestañas)
-  return <Menu key={menu.id} menu={menu} />;
+  // El encabezado y el selector se quedan al cambiar de menú (la píldora se desliza
+  // y los colores cambian con transición). El contenido (key) empieza de cero:
+  // scroll, búsqueda y pestañas.
+  return (
+    <>
+      <StoreHeader menu={menu} />
+
+      <div className="container menu-switch-bar">
+        <MenuSwitch activeId={menu.id} />
+        <StatusNotice key={menu.id} hours={menu.hours} />
+      </div>
+
+      <Menu key={menu.id} menu={menu} />
+    </>
+  );
 }
 
 function Menu({ menu }) {
@@ -43,20 +62,14 @@ function Menu({ menu }) {
   // Altura que tapa la barra fija (para no esconder los títulos de sección)
   const getOffset = useCallback(() => toolbarRef.current?.offsetHeight ?? 0, []);
 
-  // Fondo beige solo en esta página
-  useEffect(() => {
-    document.body.classList.add("menu-page");
-    return () => document.body.classList.remove("menu-page");
-  }, []);
-
   // Al volver con "atrás" desde un platillo, regresar al mismo punto.
   // Si se llegó con una categoría indicada (desde la página del platillo), ir a ella.
   useLayoutEffect(() => {
     const target = location.state?.scrollTo && document.getElementById(location.state.scrollTo);
     if (target) {
-      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - getOffset() - 16 });
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - getOffset() - 16, behavior: "instant" });
     } else if (navigationType === "POP") {
-      window.scrollTo({ top: Number(sessionStorage.getItem(scrollKey)) || 0 });
+      window.scrollTo({ top: Number(sessionStorage.getItem(scrollKey)) || 0, behavior: "instant" });
     }
 
     // Guardar la posición al salir de la página
@@ -72,7 +85,7 @@ function Menu({ menu }) {
 
     const results = resultsRef.current;
     const top = results.getBoundingClientRect().top + window.scrollY - getOffset();
-    if (window.scrollY > top) window.scrollTo({ top });
+    if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" });
   }, [query, getOffset]);
 
   usePageTitle(menu.title);
@@ -80,13 +93,9 @@ function Menu({ menu }) {
   const otherMenu = menus.find((m) => m.id !== menu.id);
 
   return (
-    <>
-      <StoreHeader menu={menu} />
-
-      <div className="container menu-switch-bar">
-        <MenuSwitch />
-        <StatusNotice hours={menu.hours} />
-      </div>
+    <div className="menu-content">
+      {/* Lo más pedido (se oculta mientras se busca) */}
+      {!query && <FeaturedCarousel menu={menu} />}
 
       {/* Barra fija con buscador y categorías (no aplica si el menú aún no tiene platillos) */}
       {!comingSoon && (
@@ -133,6 +142,6 @@ function Menu({ menu }) {
           </div>
         )}
       </main>
-    </>
+    </div>
   );
 }

@@ -1,10 +1,10 @@
-import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { findMenu } from "../../data/menus.js";
 import { siteInfo } from "../../data/siteInfo.js";
 import { findProduct } from "../../utils/menu.js";
 import { usePageTitle } from "../../hooks/usePageTitle.js";
+import { useBodyTheme } from "../../hooks/useBodyTheme.js";
 import ProductDetail from "../../components/menu/ProductDetail.jsx";
 import ProductCard from "../../components/menu/ProductCard.jsx";
 import WhatsAppOrderButton from "../../components/menu/WhatsAppOrderButton.jsx";
@@ -24,11 +24,8 @@ export default function Product() {
 
   usePageTitle(itemName);
 
-  // Fondo beige, igual que el menú
-  useEffect(() => {
-    document.body.classList.add("menu-page");
-    return () => document.body.classList.remove("menu-page");
-  }, []);
+  // Colores del menú al que pertenece el platillo (claro de mañana, oscuro de noche)
+  useBodyTheme(menu?.id ?? "manana");
 
   if (!product) return <NotFound />;
 
@@ -56,7 +53,7 @@ export default function Product() {
         </div>
       </header>
 
-      <main className="container product-page">
+      <main key={location.pathname} className="container product-page">
         <nav className="product-breadcrumb" aria-label="Ruta">
           <Link to={menuPath}>{menu.title}</Link>
           <i className="fas fa-chevron-right" aria-hidden="true"></i>

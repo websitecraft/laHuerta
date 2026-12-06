@@ -23,7 +23,8 @@ src/
 ├── components/              piezas reutilizables, cada una con su CSS
 │   ├── layout/              Layout, Navbar, Footer (aparecen en todas las páginas)
 │   ├── menu/                StoreHeader, MenuOptionCard, MenuSwitch, SearchBar, CategoryTabs,
-│   │                        MenuSection, ProductCard, ProductDetail
+│   │                        MenuSection, ProductCard, ProductDetail, FeaturedCarousel
+│   │                        ("Lo más pedido"), TagBadges (etiquetas), WhatsAppOrderButton
 │   ├── contact/             ContactForm
 │   └── info/                OpenStatus (abierto/cerrado), HoursTable (horario),
 │                            StatusNotice (mensaje de "abrimos/cerramos pronto")
@@ -37,13 +38,19 @@ src/
 │   └── siteInfo.js          nombre, dirección, teléfono, correo, mapa y redes
 ├── hooks/
 │   ├── useOpenStatus.js     abierto/cerrado de un horario, actualizado cada minuto
-│   └── usePageTitle.js      título de la pestaña de cada página
-├── styles/global.css        reset, tipografía y espacio común de las páginas
+│   ├── usePageTitle.js      título de la pestaña de cada página
+│   ├── useBodyTheme.js      pone el estilo del menú (claro u oscuro) en la página
+│   └── useReveal.js         hace aparecer elementos con animación al hacer scroll
+├── styles/
+│   ├── global.css           reset, tipografía y espacio común de las páginas
+│   ├── themes.css           colores de cada menú: mañana (claro) y noche (oscuro)
+│   └── animations.css       animaciones comunes (y su versión sin movimiento)
 └── utils/
     ├── text.js              normalize y slugify (quitar acentos, crear ids)
     ├── menu.js              precios, búsqueda, secciones y direcciones de platillos
     ├── hours.js             calcula si está abierto según el horario y la zona horaria
     ├── image.js             pide las fotos de Unsplash al tamaño en que se muestran
+    ├── tags.js              etiquetas de platillos (Popular, Nuevo, Picante, Vegetariano)
     └── pageTitle.js         formato del título de las páginas
 public/
 ├── favicon.png              ícono de la pestaña
@@ -53,6 +60,10 @@ scripts/route-pages.mjs      crea una página por dirección al compilar (ver "P
 
 - Para cambiar platillos o precios: `src/data/menuManana.js` o `src/data/menuNoche.js`.
   Cada platillo tiene su página, ej. `/manana/entradas/queso-fundido`.
+- Para marcar un platillo, agrégale `tags`, ej. `tags: ["popular", "picante"]`.
+  Opciones: `popular`, `nuevo`, `picante`, `vegetariano`. Los `popular` con foto
+  salen en el carrusel "Lo más pedido". (Por ahora las etiquetas son de ejemplo.)
+- Para cambiar los colores de un menú: `src/styles/themes.css`.
 - Para cambiar el horario de un menú: `src/data/menus.js`.
 - Para cambiar teléfono, correo, dirección o redes sociales: `src/data/siteInfo.js`.
 - Para cambiar el logo o la portada: reemplaza los archivos en `src/assets/images/` con el mismo nombre.

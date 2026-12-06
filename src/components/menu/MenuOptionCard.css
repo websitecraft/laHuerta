@@ -3,29 +3,44 @@
   flex-direction: column;
   overflow: hidden;
   height: 100%;
-  border: 1px solid #ece8e1;
-  border-radius: 18px;
-  background: #fff;
-  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
   text-decoration: none;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 8px 24px var(--shadow);
+  /* las tarjetas entran una tras otra */
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.6s + var(--i, 0) * 0.15s) backwards;
+  transition: box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .menu-option:hover,
 .menu-option:focus-visible {
-  color: inherit;
-  box-shadow: 0 10px 28px rgba(70, 49, 41, 0.15);
-  transform: translateY(-3px);
+  color: var(--text);
+  box-shadow: 0 18px 40px var(--shadow);
+  transform: translateY(-6px);
 }
 
-/* ===== FOTO ===== */
-.menu-option-img {
+/* ===== FOTO (se acerca al pasar el mouse) ===== */
+.menu-option-media {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
-  background-color: #f3efe9;
+  overflow: hidden;
+  background-color: var(--surface-alt);
+}
+
+.menu-option-img {
+  position: absolute;
+  inset: 0;
   background-position: center;
   background-size: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-option:hover .menu-option-img,
+.menu-option:focus-visible .menu-option-img {
+  transform: scale(1.08);
 }
 
 .menu-option-soon {
@@ -34,7 +49,7 @@
   left: 14px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: #d4af37;
+  background: var(--highlight);
   color: #2b2b2b;
   font-size: 0.8rem;
   font-weight: 700;
@@ -51,22 +66,42 @@
 }
 
 .menu-option-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: 'Playfair Display', serif;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #222;
+  color: var(--text-strong);
   line-height: 1.2;
 }
 
+.menu-option-name i {
+  font-size: 1.2rem;
+  color: var(--highlight);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.menu-option:hover .menu-option-name i {
+  transform: rotate(-25deg) scale(1.2);
+}
+
 .menu-option-desc {
-  color: #666;
+  color: var(--muted);
 }
 
 .menu-option-cta {
   margin-top: auto;
-  padding-top: 8px;
-  color: #463129;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.menu-option:hover .menu-option-cta {
+  background: var(--accent-hover);
 }
 
 .menu-option-cta i {

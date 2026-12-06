@@ -1,0 +1,40 @@
+.tag-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Colores (se ven bien tanto en el estilo claro como en el oscuro) */
+.tag-badge-popular {
+  background: linear-gradient(135deg, #ff6b2c, #ff9a3c);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255, 107, 44, 0.35);
+}
+
+.tag-badge-nuevo {
+  background: linear-gradient(135deg, #7c4dff, #b06bff);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(124, 77, 255, 0.3);
+}
+
+.tag-badge-picante {
+  background: #e53935;
+  color: #fff;
+}
+
+.tag-badge-vegetariano {
+  background: #43a047;
+  color: #fff;
+}

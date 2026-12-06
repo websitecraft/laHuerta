@@ -12,8 +12,8 @@ export default function MenuSection({ section, menuId }) {
         <div key={group.name ?? "items"} className="menu-group">
           {group.name && <h3 className="menu-group-title">{group.name}</h3>}
           <div className="menu-grid">
-            {group.items.map((item) => (
-              <ProductCard key={item.name} item={item} menuId={menuId} categoryId={section.id} />
+            {group.items.map((item, i) => (
+              <ProductCard key={item.name} item={item} menuId={menuId} categoryId={section.id} index={i} />
             ))}
           </div>
         </div>

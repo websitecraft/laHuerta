@@ -1,23 +1,32 @@
 /* Mismo estilo que el bloque "Muy pronto": cubiertos y mensaje centrado */
 .status-notice {
-  max-width: 420px;
+  max-width: 440px;
   margin: 0 auto;
   padding: 28px 0 8px;
   text-align: center;
-  color: #666;
+  color: var(--muted);
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+/* Los cubiertos se balancean suavemente */
 .status-notice > i {
   margin-bottom: 12px;
   font-size: 2.5rem;
-  color: #cfc6b8;
+  color: var(--accent);
+  animation: utensils-swing 3s ease-in-out infinite;
+}
+
+@keyframes utensils-swing {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
 }
 
 .status-notice h2 {
   font-family: 'Playfair Display', serif;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #222;
+  color: var(--text-strong);
 }
 
 .status-notice p {

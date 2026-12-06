@@ -4,14 +4,16 @@ import logo from "../../assets/images/logo.jpg";
 import portada from "../../assets/images/portada.jpg";
 import "./StoreHeader.css";
 
-// Encabezado: portada, logo, nombre, dirección y botones de contacto y redes.
+// Encabezado: portada (con zoom lento), logo, nombre, dirección y botones de contacto y redes.
 // Si se indica un menú, muestra junto al nombre si ese menú está abierto o cerrado.
 export default function StoreHeader({ menu }) {
   const { address, phone, phoneLink } = siteInfo.contact;
 
   return (
     <header className="store-header">
-      <div className="store-cover" style={{ backgroundImage: `url(${portada})` }} />
+      <div className="store-cover">
+        <div className="store-cover-img" style={{ backgroundImage: `url(${portada})` }} />
+      </div>
 
       <div className="container store-info">
         <img className="store-logo" src={logo} alt={`Logo de ${siteInfo.name}`} />

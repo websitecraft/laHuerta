@@ -70,7 +70,26 @@
   z-index: 30;
   width: 280px;
   padding: 12px 16px;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  background: var(--surface);
+  box-shadow: 0 10px 30px var(--shadow);
+  animation: fade-up 0.25s ease backwards;
+}
+
+/* En el estilo oscuro, colores translúcidos que brillan sobre el fondo */
+.theme-noche .open-status-open {
+  background: rgba(46, 204, 113, 0.16);
+  color: #5ee08f;
+}
+
+.theme-noche .open-status-closing,
+.theme-noche .open-status-opening {
+  background: rgba(255, 193, 7, 0.16);
+  color: #ffcf4d;
+}
+
+.theme-noche .open-status-closed {
+  background: rgba(255, 82, 82, 0.16);
+  color: #ff8080;
 }

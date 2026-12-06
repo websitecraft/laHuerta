@@ -1,0 +1,53 @@
+/* =====================================================================
+   ESTILOS DE CADA MENÚ
+   Los colores del sitio salen de estas variables. Cada menú tiene las suyas:
+   - .theme-manana: claro y fresco (crema, verde hierba, amarillo yema)
+   - .theme-noche:  oscuro y cálido (café oscuro, naranja, luces doradas)
+   La página pone la clase en <body> (ver hooks/useBodyTheme.js); también
+   se puede poner en un elemento suelto (ej. la tarjeta "Tarde / Noche" del inicio).
+   ===================================================================== */
+
+:root,
+.theme-manana {
+  --bg: #fff8ec;            /* fondo de la página */
+  --surface: #ffffff;       /* tarjetas, encabezado, barras */
+  --surface-alt: #fdf0d9;   /* buscador, etiquetas, notas */
+  --border: #f1e2c8;
+  --text: #4a3b30;          /* texto normal */
+  --text-strong: #2a1d14;   /* títulos */
+  --muted: #8a7867;         /* texto secundario */
+  --accent: #2f8f4e;        /* botones y elementos activos */
+  --accent-hover: #23733d;
+  --accent-contrast: #ffffff; /* texto encima del acento */
+  --highlight: #f5b52e;     /* detalles amarillos */
+  --price: #d4581a;         /* precios */
+  --shadow: rgba(122, 84, 40, 0.16);
+  --cover-fade: rgba(255, 248, 236, 0); /* degradado bajo la portada */
+  color-scheme: light;
+}
+
+.theme-noche {
+  --bg: #17110d;
+  --surface: #221813;
+  --surface-alt: #2e211a;
+  --border: #3b2b22;
+  --text: #e9dacb;
+  --text-strong: #fff6ec;
+  --muted: #b29b88;
+  --accent: #ff8a3d;
+  --accent-hover: #ffa262;
+  --accent-contrast: #1b120d;
+  --highlight: #ffc857;
+  --price: #ffb056;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --cover-fade: rgba(23, 17, 13, 0);
+  color-scheme: dark;
+}
+
+/* Fondo de las páginas con estilo de menú (inicio, menús y platillos).
+   Al cambiar de menú, el color cambia con una transición suave. */
+body.menu-page {
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}

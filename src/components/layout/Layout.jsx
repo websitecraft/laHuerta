@@ -19,7 +19,8 @@ export default function Layout({ navbar = true }) {
   // Al abrir otra página, empezar arriba. Con "atrás" no, para que el menú
   // pueda regresar al punto donde estaba.
   useEffect(() => {
-    if (navigationType !== "POP" && !scrollTarget) window.scrollTo(0, 0);
+    // "instant": Bootstrap activa el scroll suave y la página se vería bajar/subir animada
+    if (navigationType !== "POP" && !scrollTarget) window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname, navigationType, scrollTarget]);
 
   return (

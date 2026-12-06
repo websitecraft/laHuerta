@@ -5,6 +5,8 @@ import { BrowserRouter } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./styles/global.css";
+import "./styles/themes.css";
+import "./styles/animations.css";
 
 import App from "./App.jsx";
 
