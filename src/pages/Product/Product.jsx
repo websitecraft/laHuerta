@@ -65,8 +65,19 @@ export default function Product() {
         </ProductDetail>
 
         {related.length > 0 && (
-          <section className="product-related">
-            <h2>Más de {category.title}</h2>
+          <section className="product-related" aria-labelledby="related-title">
+            <header className="product-related-header">
+              <span className="product-related-icon" aria-hidden="true">
+                <i className="fas fa-utensils"></i>
+              </span>
+              <div>
+                <p className="product-related-kicker">También te puede gustar</p>
+                <h2 id="related-title">Más de {category.title}</h2>
+              </div>
+              <Link className="product-related-all" to={menuPath} state={{ scrollTo: category.id }}>
+                Ver todo <i className="fas fa-arrow-right" aria-hidden="true"></i>
+              </Link>
+            </header>
             <div className="menu-grid">
               {related.map((r) => (
                 <ProductCard key={r.name} item={r} menuId={menu.id} categoryId={category.id} />

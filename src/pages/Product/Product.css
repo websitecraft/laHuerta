@@ -85,14 +85,89 @@
 }
 
 /* ===== MÁS DE LA CATEGORÍA ===== */
+/* Recomendados: caja aparte para no confundirlos con el platillo principal */
 .product-related {
   margin-top: 56px;
+  margin-bottom: 32px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 20px;
+  background: var(--surface-alt);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.product-related-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.product-related-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 1.1rem;
+}
+
+.product-related-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .product-related h2 {
-  margin-bottom: 16px;
+  margin: 2px 0 0;
   font-family: 'Playfair Display', serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--text-strong);
+}
+
+.product-related-all {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.product-related-all:hover,
+.product-related-all:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 575px) {
+  .product-related {
+    margin-left: -4px;
+    margin-right: -4px;
+    padding: 18px 14px;
+  }
+
+  .product-related h2 {
+    font-size: 1.2rem;
+  }
+
+  .product-related-all {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
 }
