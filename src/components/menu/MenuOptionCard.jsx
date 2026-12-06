@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { imageSrc } from "../../utils/image.js";
 import { OpenStatusBadge } from "../info/OpenStatus.jsx";
 import "./MenuOptionCard.css";
 
@@ -9,7 +10,7 @@ export default function MenuOptionCard({ menu }) {
 
   return (
     <Link to={`/${menu.id}`} className="menu-option">
-      <span className="menu-option-img" style={{ backgroundImage: `url(${menu.image})` }}>
+      <span className="menu-option-img" style={{ backgroundImage: `url(${imageSrc(menu.image, 800)})` }}>
         {comingSoon && <span className="menu-option-soon">Muy pronto</span>}
       </span>
 

@@ -4,8 +4,10 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { findMenu } from "../../data/menus.js";
 import { siteInfo } from "../../data/siteInfo.js";
 import { findProduct } from "../../utils/menu.js";
+import { usePageTitle } from "../../hooks/usePageTitle.js";
 import ProductDetail from "../../components/menu/ProductDetail.jsx";
 import ProductCard from "../../components/menu/ProductCard.jsx";
+import WhatsAppOrderButton from "../../components/menu/WhatsAppOrderButton.jsx";
 import NotFound from "../NotFound/NotFound.jsx";
 import logo from "../../assets/images/logo.jpg";
 import "../../components/menu/MenuSection.css"; // estilos de .menu-grid
@@ -20,14 +22,7 @@ export default function Product() {
   const product = menu && findProduct(menu.categories, categoria, platillo);
   const itemName = product?.item.name;
 
-  // Título de la pestaña del navegador
-  useEffect(() => {
-    if (!itemName) return;
-    document.title = `${itemName} | ${siteInfo.name}`;
-    return () => {
-      document.title = siteInfo.name;
-    };
-  }, [itemName]);
+  usePageTitle(itemName);
 
   // Fondo beige, igual que el menú
   useEffect(() => {
@@ -68,7 +63,9 @@ export default function Product() {
           <Link to={menuPath} state={{ scrollTo: category.id }}>{category.title}</Link>
         </nav>
 
-        <ProductDetail item={item} categoryTitle={category.title} />
+        <ProductDetail item={item} categoryTitle={category.title}>
+          <WhatsAppOrderButton item={item} menuTitle={menu.title} />
+        </ProductDetail>
 
         {related.length > 0 && (
           <section className="product-related">

@@ -14,7 +14,7 @@ export const menus = [
     name: "Mañana",
     title: "Menú de la mañana",
     description: "Desayunos y cocina económica",
-    image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=900",
+    image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666", // foto de prueba
     categories: menuManana,
     hours: [
       { day: "Lunes", open: "06:45", close: "16:00" },

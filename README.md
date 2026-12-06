@@ -25,21 +25,30 @@ src/
 │   ├── menu/                StoreHeader, MenuOptionCard, MenuSwitch, SearchBar, CategoryTabs,
 │   │                        MenuSection, ProductCard, ProductDetail
 │   ├── contact/             ContactForm
-│   └── info/                OpenStatus (abierto/cerrado), HoursTable (horario)
+│   └── info/                OpenStatus (abierto/cerrado), HoursTable (horario),
+│                            StatusNotice (mensaje de "abrimos/cerramos pronto")
 ├── pages/                   una carpeta por página, con su JSX y su CSS
 │   ├── Home/  Menu/  Product/  About/  Contact/  NotFound/
 ├── assets/images/           logo y foto de portada
 ├── data/
 │   ├── menus.js             los dos menús (mañana y tarde/noche): nombre, foto y horario
 │   ├── menuManana.js        platillos del menú de la mañana
-│   ├── menuNoche.js         platillos del menú de la tarde/noche (vacío = "Muy pronto")
+│   ├── menuNoche.js         platillos del menú de la tarde/noche (por ahora, de ejemplo)
 │   └── siteInfo.js          nombre, dirección, teléfono, correo, mapa y redes
-├── hooks/useOpenStatus.js   abierto/cerrado de un horario, actualizado cada minuto
+├── hooks/
+│   ├── useOpenStatus.js     abierto/cerrado de un horario, actualizado cada minuto
+│   └── usePageTitle.js      título de la pestaña de cada página
 ├── styles/global.css        reset, tipografía y espacio común de las páginas
 └── utils/
     ├── text.js              normalize y slugify (quitar acentos, crear ids)
     ├── menu.js              precios, búsqueda, secciones y direcciones de platillos
-    └── hours.js             calcula si está abierto según el horario y la zona horaria
+    ├── hours.js             calcula si está abierto según el horario y la zona horaria
+    ├── image.js             pide las fotos de Unsplash al tamaño en que se muestran
+    └── pageTitle.js         formato del título de las páginas
+public/
+├── favicon.png              ícono de la pestaña
+└── og.jpg                   imagen al compartir el enlace (1200×630)
+scripts/route-pages.mjs      crea una página por dirección al compilar (ver "Publicar")
 ```
 
 - Para cambiar platillos o precios: `src/data/menuManana.js` o `src/data/menuNoche.js`.
@@ -47,6 +56,8 @@ src/
 - Para cambiar el horario de un menú: `src/data/menus.js`.
 - Para cambiar teléfono, correo, dirección o redes sociales: `src/data/siteInfo.js`.
 - Para cambiar el logo o la portada: reemplaza los archivos en `src/assets/images/` con el mismo nombre.
+  Si cambias la portada, actualiza también `public/og.jpg` (la imagen al compartir el enlace).
+- Las fotos de los platillos son de prueba (de internet) hasta tener fotos propias.
 
 ## Publicar
 
@@ -61,5 +72,8 @@ Detalles:
 
 - El sitio vive en `/laHuerta/`, por eso `vite.config.js` tiene `base: "/laHuerta/"`.
   Si algún día usas un dominio propio, cámbialo a `"/"`.
-- GitHub Pages no conoce las rutas de React. Para que recargar `/laHuerta/contacto`
-  funcione, `npm run build` copia `index.html` como `404.html`.
+- GitHub Pages no conoce las rutas de React. Al compilar, `scripts/route-pages.mjs`
+  crea `dist/<dirección>/index.html` para cada página (menús, contacto, nosotros y
+  cada platillo), con su título y su vista previa para WhatsApp/Facebook. Así esas
+  direcciones responden bien (código 200) y Google las puede indexar.
+- Para cualquier otra dirección, `npm run build` copia `index.html` como `404.html`.

@@ -4,8 +4,11 @@ import ContactForm from "../../components/contact/ContactForm.jsx";
 import OpenStatus from "../../components/info/OpenStatus.jsx";
 import HoursTable from "../../components/info/HoursTable.jsx";
 import "./Contact.css";
+import { usePageTitle } from "../../hooks/usePageTitle.js";
 
 export default function Contact() {
+  usePageTitle("Contacto");
+
   const { address, phone, phoneLink, email } = siteInfo.contact;
 
   return (
