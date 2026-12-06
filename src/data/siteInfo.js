@@ -5,12 +5,12 @@
 const whatsapp = "523334560634";
 
 export const siteInfo = {
-  name: "La Huerta",
+  name: "Casa Huerta",
   // Dirección pública del sitio (para la vista previa al compartir en WhatsApp/Facebook)
   url: "https://websitecraft.github.io/laHuerta/",
-  tagline: "Cocina Económica",
+  tagline: "Cocina · Café · Tacos",
   description:
-    "La Huerta es un restaurante que ofrece comida fresca, ingredientes naturales y platillos hechos en casa.",
+    "Casa Huerta es un restaurante que ofrece comida fresca, ingredientes naturales y platillos hechos en casa.",
 
   contact: {
     address: "Abasolo #1143, Fracc. Huerta Residencial, 63070 Tepic, Nay.",

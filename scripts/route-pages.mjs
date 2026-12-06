@@ -26,7 +26,7 @@ const defaultImage = `${siteInfo.url}og.jpg`;
 // Mismos id y títulos que src/data/menus.js
 // (ese archivo importa una imagen .jpg y no se puede leer desde aquí).
 const menus = [
-  { id: "manana", title: "Menú de la mañana", description: "Desayunos y cocina económica", categories: menuManana },
+  { id: "manana", title: "Menú de la mañana", description: "Desayunos y platillos caseros", categories: menuManana },
   { id: "noche", title: "Menú de la tarde y noche", description: "Tacos, bebidas y cafés", categories: menuNoche },
 ];
 
@@ -39,7 +39,7 @@ for (const menu of menus) {
   pages.push({
     path: `/${menu.id}`,
     title: menu.title,
-    description: `${menu.description} en ${siteInfo.name}, cocina económica en Tepic. Consulta precios y horario.`,
+    description: `${menu.description} en ${siteInfo.name}, cocina, café y tacos en Tepic. Consulta precios y horario.`,
   });
 
   for (const category of menu.categories) {

@@ -1,6 +1,6 @@
-# La Huerta
+# Casa Huerta
 
-Sitio web del restaurante La Huerta, hecho con React y Vite.
+Sitio web del restaurante Casa Huerta (cocina · café · tacos), hecho con React y Vite.
 
 ## Comandos
 

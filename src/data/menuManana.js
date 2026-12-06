@@ -1,4 +1,4 @@
-// Menú de la mañana: desayunos y cocina económica.
+// Menú de la mañana: desayunos y platillos caseros.
 //
 // Platillos y precios del menú impreso vigente. Las fotos son de prueba
 // (de internet) hasta tener fotos propias. Las etiquetas (tags) son de ejemplo.
@@ -154,7 +154,7 @@ export const menuManana = [
 
   // ================= PLATILLOS LA HUERTA =================
   {
-    category: "Platillos La Huerta",
+    category: "Platillos Casa Huerta",
     description: "Todos los platillos llevan chilaquiles rojos o verdes y frijoles",
     items: [
       { name: "Lengua de cerdo en salsa verde", price: 120, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgrkQCv2F5qGg1nNoEMWMYaINY3GfyKrgz8A&s" },
