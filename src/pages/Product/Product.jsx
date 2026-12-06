@@ -7,6 +7,7 @@ import { findProduct } from "../../utils/menu.js";
 import { usePageTitle } from "../../hooks/usePageTitle.js";
 import ProductDetail from "../../components/menu/ProductDetail.jsx";
 import ProductCard from "../../components/menu/ProductCard.jsx";
+import WhatsAppOrderButton from "../../components/menu/WhatsAppOrderButton.jsx";
 import NotFound from "../NotFound/NotFound.jsx";
 import logo from "../../assets/images/logo.jpg";
 import "../../components/menu/MenuSection.css"; // estilos de .menu-grid
@@ -62,7 +63,9 @@ export default function Product() {
           <Link to={menuPath} state={{ scrollTo: category.id }}>{category.title}</Link>
         </nav>
 
-        <ProductDetail item={item} categoryTitle={category.title} />
+        <ProductDetail item={item} categoryTitle={category.title}>
+          <WhatsAppOrderButton item={item} menuTitle={menu.title} />
+        </ProductDetail>
 
         {related.length > 0 && (
           <section className="product-related">

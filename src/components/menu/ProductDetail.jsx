@@ -5,7 +5,8 @@ import { getPriceLabel } from "../../utils/menu.js";
 import "./ProductDetail.css";
 
 // Ficha completa de un platillo: foto grande, precio, descripción, nota, opciones y extras.
-export default function ProductDetail({ item, categoryTitle }) {
+// children: se muestra al final de los datos (ej. el botón "Pedir por WhatsApp").
+export default function ProductDetail({ item, categoryTitle, children }) {
   const price = getPriceLabel(item);
 
   return (
@@ -56,6 +57,8 @@ export default function ProductDetail({ item, categoryTitle }) {
             </div>
           </div>
         )}
+
+        {children}
       </div>
     </article>
   );

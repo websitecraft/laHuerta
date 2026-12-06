@@ -1,0 +1,51 @@
+/* En celular se queda fijo abajo mientras se leen los datos del platillo */
+.whatsapp-order {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-top: 24px;
+  padding: 12px 0 16px;
+  background: linear-gradient(to bottom, rgba(250, 248, 244, 0), #faf8f4 30%);
+}
+
+.whatsapp-order-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.whatsapp-order-btn i {
+  font-size: 1.35rem;
+}
+
+.whatsapp-order-btn:hover,
+.whatsapp-order-btn:focus-visible {
+  background: #1ebe5a;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Escritorio: botón normal debajo de los datos */
+@media (min-width: 768px) {
+  .whatsapp-order {
+    position: static;
+    padding: 0;
+    background: none;
+  }
+
+  .whatsapp-order-btn {
+    width: auto;
+    display: inline-flex;
+  }
+}
