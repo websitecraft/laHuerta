@@ -1,6 +1,6 @@
 /* ===== MAPA ===== */
 .map-section {
-  margin-top: 80px; /* espacio para el navbar fijo */
+  margin-top: 0; /* el navbar ya no es fijo: no necesita espacio extra */
 }
 
 .map-section iframe {
