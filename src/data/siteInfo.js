@@ -2,7 +2,7 @@
 
 // WhatsApp: número con lada de país (52 = México), sin espacios ni signos.
 // Se usa en el ícono de redes y en el botón "Pedir por WhatsApp" de cada platillo.
-const whatsapp = "523111127771";
+const whatsapp = "523334560634";
 
 export const siteInfo = {
   name: "La Huerta",
@@ -14,8 +14,8 @@ export const siteInfo = {
 
   contact: {
     address: "Calle Mariano Abasolo 1143, Col. La Huerta, 63070",
-    phone: "311 112 7771",
-    phoneLink: "+523111127771",
+    phone: "333 456 0634",
+    phoneLink: "+523334560634",
     whatsapp,
     email: "contacto@lahuerta.com",
   },
