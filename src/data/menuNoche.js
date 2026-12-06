@@ -1,79 +1,120 @@
-// Menú de la tarde / noche: tacos, bebidas y cafés.
+// Menú de la tarde / noche: tacos, antojitos, cafés y bebidas.
 //
-// ⚠️ DATOS DE EJEMPLO: platillos, precios e imágenes son provisionales
-// para llenar el menú mientras llega el real. Reemplázalos cuando lo tengas
-// (la Parrillada y la Media parrillada sí son del menú real).
+// Platillos y precios del menú impreso vigente. Las fotos son de prueba
+// (de internet) hasta tener fotos propias. Las etiquetas (tags) son de ejemplo.
+// La versión anterior está guardada en menuNocheBorrador.js.
 //
-// Se llena igual que menuManana.js. Si la lista queda vacía ([]),
-// la página muestra "Muy pronto".
+// Se llena igual que menuManana.js (ver los campos allá).
 
-const img = (id) => `https://images.unsplash.com/photo-${id}?w=800`;
+const img = (id) => `https://images.unsplash.com/photo-${id}`;
+
+// Precios que se repiten en los antojitos con carne
+const conCarne = (asada, tripa) => [
+  { label: "Asada", price: asada },
+  { label: "Chorizo corona", price: asada },
+  { label: "Arrachera", price: asada },
+  { label: "Tripa", price: tripa },
+];
 
 export const menuNoche = [
   // ================= TACOS =================
   {
     category: "Tacos",
-    description: "Tortilla de maíz hecha a mano, con cebolla, cilantro y salsas de la casa",
     items: [
-      { name: "Taco de asada", price: 25, image: img("1599974579688-8dbdd335c77f") },
-      { name: "Taco al pastor", tags: ["popular"], description: "Con piña asada", price: 22, image: img("1565299585323-38d6b0865b47") },
-      { name: "Taco de arrachera", price: 32, image: img("1613514785940-daed07799d9b") },
-      { name: "Taco de chorizo", tags: ["picante"], price: 22, image: img("1551504734-5ee1c4a1479b") },
-      { name: "Taco de tripa", description: "Dorada al gusto", price: 28, image: img("1599974579688-8dbdd335c77f") },
-      { name: "Taco campechano", tags: ["nuevo"], description: "Asada con chorizo", price: 27, image: img("1613514785940-daed07799d9b") },
+      { name: "Taco de asada", price: 18, tags: ["popular"], image: img("1599974579688-8dbdd335c77f") },
+      { name: "Taco de chorizo corona", price: 18, image: img("1551504734-5ee1c4a1479b") },
+      { name: "Taco de arrachera", price: 18, tags: ["popular"], image: img("1613514785940-daed07799d9b") },
+      { name: "Taco de panela", price: 18, tags: ["vegetariano"], image: img("1565299585323-38d6b0865b47") },
+      { name: "Taco de tripa", price: 20, image: img("1599974579688-8dbdd335c77f") },
       {
-        name: "Orden de 5 tacos",
-        tags: ["popular"],
-        description: "Acompañada de cebollitas asadas y frijoles charros",
+        name: "Taco torneado",
         options: [
-          { label: "Asada", price: 115 },
-          { label: "Pastor", price: 100 },
-          { label: "Arrachera", price: 150 },
-          { label: "Surtida", price: 120 }
+          { label: "Asada", price: 40 },
+          { label: "Chorizo corona", price: 40 },
+          { label: "Arrachera", price: 40 },
+          { label: "Panela", price: 40 },
+          { label: "Tripa", price: 52 },
         ],
-        image: img("1551504734-5ee1c4a1479b")
-      }
-    ]
-  },
-
-  // ================= GRINGAS Y QUESADILLAS =================
-  {
-    category: "Gringas y quesadillas",
-    items: [
-      { name: "Gringa de pastor", tags: ["popular"], description: "Tortilla de harina, queso gratinado y pastor con piña", price: 55, image: img("1618040996337-56904b7850b9") },
-      { name: "Gringa de asada", description: "Tortilla de harina, queso gratinado y asada", price: 60, image: img("1618040996337-56904b7850b9") },
-      {
-        name: "Quesadilla",
-        tags: ["vegetariano"],
-        description: "Tortilla de maíz o harina con queso",
-        price: 35,
-        extras: { label: "Agrega guisado", price: 15, items: ["Asada", "Pastor", "Chorizo"] },
-        image: img("1618040996337-56904b7850b9")
+        tags: ["nuevo"],
+        image: img("1504544750208-dc0358e63f7f"),
       },
-      { name: "Volcán", tags: ["nuevo"], description: "Tostada con queso gratinado y carne al gusto", price: 30, image: img("1599974579688-8dbdd335c77f") }
-    ]
+    ],
   },
 
-  // ================= PARA COMPARTIR =================
+  // ================= ANTOJITOS =================
   {
-    category: "Para compartir",
+    category: "Antojitos",
     items: [
+      { name: "Quesadilla sencilla", price: 50, tags: ["vegetariano"], image: img("1618040996337-56904b7850b9") },
+      { name: "Quesadilla con carne", options: conCarne(68, 79), image: img("1618040996337-56904b7850b9") },
+      { name: "Pellizcada sencilla", price: 58, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUqB5pckmfJlh3KCFNUWC2m9lsLUGD6MhuqQ&s" },
+      { name: "Pellizcada con carne", options: conCarne(70, 85), image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUqB5pckmfJlh3KCFNUWC2m9lsLUGD6MhuqQ&s" },
+      { name: "Vampiro", options: conCarne(51, 65), tags: ["popular"], image: img("1534352956036-cd81e27dd615") },
+      { name: "Queso fundido sencillo", price: 109, image: "https://images.squarespace-cdn.com/content/v1/60d10d728559613ed2afb7a7/8466b637-e90a-418d-a49d-df4d5e3d168e/3S6A9690.jpg" },
       {
-        name: "Parrillada",
+        name: "Queso fundido con carne",
+        options: conCarne(152, 179),
         tags: ["popular"],
-        description: "Arrachera en tasajo picaña en tasajo, chistorra, chorizo corona, quesadilla, sope, queso fundido, nopales, cebolla cambray, chile jalapeño y guacamole",
-        price: 850,
-        image: img("1544025162-d76694265947")
+        image: "https://images.squarespace-cdn.com/content/v1/60d10d728559613ed2afb7a7/8466b637-e90a-418d-a49d-df4d5e3d168e/3S6A9690.jpg",
+      },
+    ],
+  },
+
+  // ================= CAFÉS =================
+  {
+    category: "Cafés",
+    items: [
+      { name: "Café de olla", description: "450 ml", price: 35, image: img("1495474472287-4d71bcdd2085") },
+      { name: "Café americano", description: "450 ml", price: 30, image: img("1514432324607-a09d9b4aefdd") },
+      {
+        name: "Capuchino",
+        options: [
+          { label: "Original", price: 50 },
+          { label: "Crema irlandesa", price: 59 },
+          { label: "Avellana", price: 59 },
+          { label: "Caramelo", price: 59 },
+          { label: "Moka", price: 59 },
+          { label: "Vainilla", price: 59 },
+        ],
+        tags: ["popular"],
+        image: img("1509042239860-f550ce710b93"),
       },
       {
-        name: "Media parrillada",
-        price: 500,
-        image: img("1544025162-d76694265947")
+        name: "Latte",
+        options: [
+          { label: "Original", price: 60 },
+          { label: "Crema irlandesa", price: 69 },
+          { label: "Avellana", price: 69 },
+          { label: "Caramelo", price: 69 },
+          { label: "Moka", price: 69 },
+          { label: "Vainilla", price: 69 },
+        ],
+        image: img("1572442388796-11668a67e53d"),
       },
-      { name: "Queso fundido con chorizo", tags: ["picante"], description: "Con tortillas de harina", price: 95, image: img("1513456852971-30c0b8199d4d") },
-      { name: "Nachos", tags: ["picante"], description: "Totopos con queso, frijoles, pico de gallo, crema y jalapeños", price: 90, image: img("1513456852971-30c0b8199d4d") },
-      { name: "Papas a la francesa", tags: ["vegetariano"], price: 60, image: img("1573080496219-bb080dd4f877") }
-    ]
+      {
+        name: "Té chai",
+        options: [
+          { label: "Original", price: 69 },
+          { label: "Coco", price: 72 },
+          { label: "Menta", price: 69 },
+        ],
+        tags: ["nuevo"],
+        image: img("1544787219-7f47ccb76574"),
+      },
+      { name: "Chocolate", price: 69, image: img("1542990253-0d0f5be5f0ed") },
+    ],
+  },
+
+  // ================= FRAPEADOS =================
+  {
+    category: "Frapeados",
+    items: [
+      { name: "Frapeado de mazapán", price: 85, image: img("1461023058943-07fcbe16d735") },
+      { name: "Frapeado de Oreo", price: 85, tags: ["popular"], image: img("1572490122747-3968b75cc699") },
+      { name: "Frapeado de choco avellana", price: 89, image: img("1572490122747-3968b75cc699") },
+      { name: "Frapeado de frutos rojos", price: 89, image: img("1553530666-ba11a7da3888") },
+      { name: "Frapeado de caramelo", price: 85, image: img("1461023058943-07fcbe16d735") },
+    ],
   },
 
   // ================= BEBIDAS =================
@@ -81,45 +122,48 @@ export const menuNoche = [
     category: "Bebidas",
     items: [
       {
-        name: "Agua fresca",
+        name: "Soda italiana",
         options: [
-          { label: "Medio litro", price: 25 },
-          { label: "Litro", price: 40 }
+          { label: "Mora azul y yerbabuena", price: 75 },
+          { label: "Pepino, limón y chía", price: 75 },
+          { label: "Tropical (maracuyá y pitahaya)", price: 83 },
         ],
-        note: "Jamaica, horchata o del día",
-        image: img("1556679343-c7306c1976bc")
+        tags: ["nuevo"],
+        image: img("1497534446932-c925b458314e"),
       },
-      { name: "Limonada natural", price: 35, image: img("1621263764928-df1444c5e859") },
-      { name: "Limonada mineral", tags: ["nuevo"], price: 40, image: img("1513558161293-cdaf765ed2fd") },
-      { name: "Refresco de lata", price: 28, image: img("1622483767028-3f66f32aef97") }
-    ]
-  },
-
-  // ================= CAFÉS =================
-  {
-    category: "Cafés",
-    items: [
-      { name: "Café americano", price: 35, image: img("1514432324607-a09d9b4aefdd") },
-      { name: "Café de olla", description: "Con canela y piloncillo", price: 35, image: img("1495474472287-4d71bcdd2085") },
-      { name: "Capuchino", price: 50, image: img("1509042239860-f550ce710b93") },
-      { name: "Latte", price: 50, image: img("1572442388796-11668a67e53d") },
-      { name: "Chocolate caliente", price: 45, image: img("1542990253-0d0f5be5f0ed") },
+      { name: "Limonada", price: 68, image: img("1621263764928-df1444c5e859") },
+      { name: "Naranjada", price: 72, image: img("1613478223719-2ab802602423") },
+      { name: "Fresada", price: 75, image: img("1499638673689-79a0b5115d87") },
       {
-        name: "Frappé",
-        tags: ["popular", "nuevo"],
-        options: ["Moka", "Cajeta", "Vainilla", "Oreo"],
-        price: 65,
-        image: img("1461023058943-07fcbe16d735")
-      }
-    ]
+        name: "Agua fresca del día",
+        options: [
+          { label: "Medio litro", price: 20 },
+          { label: "Litro", price: 35 },
+        ],
+        image: img("1556679343-c7306c1976bc"),
+      },
+      { name: "Refresco", description: "600 ml, variedad de la Coca", price: 35, image: img("1622483767028-3f66f32aef97") },
+      { name: "Agua mineral", description: "Topo Chico", price: 33, image: img("1513558161293-cdaf765ed2fd") },
+      { name: "Tonicol", description: "600 ml", price: 38, image: img("1581636625402-29b2a704ef13") },
+    ],
   },
 
   // ================= POSTRES =================
   {
     category: "Postres",
     items: [
-      { name: "Churros con cajeta", tags: ["popular"], description: "Orden de 4 piezas", price: 45, image: img("1624371414361-e670edf4898d") },
-      { name: "Pastel de chocolate", description: "Rebanada", price: 55, image: img("1578985545062-69928b1d9587") }
-    ]
-  }
+      {
+        name: "Cheesecake",
+        options: [
+          { label: "Cajeta", price: 70 },
+          { label: "Frutos rojos", price: 75 },
+          { label: "Maracuyá", price: 79 },
+        ],
+        tags: ["popular"],
+        image: img("1524351199678-941a58a3df50"),
+      },
+      { name: "Pastel de zanahoria", price: 75, image: "" },
+      { name: "Cake irlandés", price: 69, image: img("1571115177098-24ec42ed204d") },
+    ],
+  },
 ];

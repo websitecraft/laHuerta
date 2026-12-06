@@ -33,8 +33,10 @@ src/
 ├── assets/images/           logo y foto de portada
 ├── data/
 │   ├── menus.js             los dos menús (mañana y tarde/noche): nombre, foto y horario
-│   ├── menuManana.js        platillos del menú de la mañana
-│   ├── menuNoche.js         platillos del menú de la tarde/noche (por ahora, de ejemplo)
+│   ├── menuManana.js        platillos del menú de la mañana (menú impreso vigente)
+│   ├── menuNoche.js         platillos del menú de la tarde/noche (menú impreso vigente)
+│   ├── menuMananaBorrador.js  versión anterior del menú de la mañana (no se usa)
+│   ├── menuNocheBorrador.js   versión anterior del menú de la noche (no se usa)
 │   └── siteInfo.js          nombre, dirección, teléfono, correo, mapa y redes
 ├── hooks/
 │   ├── useOpenStatus.js     abierto/cerrado de un horario, actualizado cada minuto
